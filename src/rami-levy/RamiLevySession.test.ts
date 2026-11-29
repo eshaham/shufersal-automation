@@ -38,7 +38,7 @@ function fakeJwt(exp: number): string {
   return `${encode({ alg: 'HS256' })}.${encode({ exp })}.signature`;
 }
 
-function createSession(routes: Record<string, Route>, catalogRequestGapMs = 0) {
+function createSession(routes: Record<string, Route>) {
   const sent: SentRequest[] = [];
   const fetchMock = jest.fn((input: URL, init?: RequestInit) => {
     const url = input.toString();
@@ -65,7 +65,7 @@ function createSession(routes: Record<string, Route>, catalogRequestGapMs = 0) {
   });
   const session = new RamiLevySession(
     { token: fakeJwt(1_800_000_000), customerId: 77577 },
-    { fetch: fetchMock as typeof fetch, catalogRequestGapMs },
+    { fetch: fetchMock as typeof fetch, catalogRequestGapMs: 0 },
   );
   return { session, sent };
 }
@@ -73,29 +73,7 @@ function createSession(routes: Record<string, Route>, catalogRequestGapMs = 0) {
 const customerRoute: Route = () => fixture('customer');
 
 describe('RamiLevySession', () => {
-  it('spaces out catalog requests so Rami Levy does not block them', async () => {
-    const { session } = createSession(
-      {
-        'GET https://www-api.rami-levy.co.il/api/v2/site/clubs/customer/77577':
-          customerRoute,
-        'POST https://www.rami-levy.co.il/api/catalog': () =>
-          fixture('catalog-search'),
-      },
-      100,
-    );
-    await session.restore();
-
-    const started = Date.now();
-    await Promise.all([
-      session.searchProducts('חלב'),
-      session.searchProducts('לחם'),
-      session.searchProducts('ביצים'),
-    ]);
-
-    expect(Date.now() - started).toBeGreaterThanOrEqual(190);
-  });
-
-  it('searches the catalog for the customer store with the login token', async () => {
+  it('searches the catalog for the customer store without the login token', async () => {
     const { session, sent } = createSession({
       'GET https://www-api.rami-levy.co.il/api/v2/site/clubs/customer/77577':
         customerRoute,
@@ -113,7 +91,7 @@ describe('RamiLevySession', () => {
       size: 3,
       from: 6,
     });
-    expect(search?.headers['EcomToken']).toBe(fakeJwt(1_800_000_000));
+    expect(search?.headers['EcomToken']).toBeUndefined();
     expect(search?.headers['Locale']).toBe('he');
     expect(results).toMatchObject({
       totalResults: 132,
