@@ -1,4 +1,5 @@
 export * from './ShufersalBot';
+export { BASE_URL, WEBAPP_URL } from './shufersalUrls';
 export { barcodeFromShufersalCode } from './barcode';
 export { normalizeBarcode } from './core/barcodes';
 export { parsePackSize } from './core/packSize';
@@ -6,11 +7,14 @@ export * from './types';
 export * from './ShufersalSessionError';
 export type {
   BarcodeLookupSupport,
+  CatalogChain,
   CodeChannel,
   CodeLogin,
   CodeLoginResult,
   CodeRequest,
   GrocerySession,
+  ProductCatalog,
+  ProductLookup,
   InteractivePaymentSupport,
   OrderCancelSupport,
   OrderUpdateSupport,
@@ -21,6 +25,10 @@ export type {
   ReceiptEmailSupport,
 } from './core/GrocerySession';
 export { GrocerySessionError } from './core/SessionError';
+export { createProductCatalog } from './catalogs';
+export type { ProductCatalogOptions } from './catalogs';
+export { ShufersalCatalog } from './ShufersalCatalog';
+export type { ShufersalCatalogOptions } from './ShufersalCatalog';
 export type { DiagnosableSession } from './core/SessionProxy';
 export {
   RAMI_LEVY_DEFAULT_STORE_ID,

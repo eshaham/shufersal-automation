@@ -1,0 +1,1192 @@
+{
+  "results": [
+    {
+      "code": "P_522319",
+      "name": "חלב טרי מהגולן 3%",
+      "url": "/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%95%D7%AA/%D7%A1%D7%95%D7%A4%D7%A8%D7%9E%D7%A8%D7%A7%D7%98/%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%9C%D7%91-%D7%95%D7%91%D7%99%D7%A6%D7%99%D7%9D/%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%9C%D7%91-%D7%95%D7%91%D7%99%D7%A6%D7%99%D7%9D/%D7%97%D7%9C%D7%91-%D7%98%D7%A8%D7%99/%D7%97%D7%9C%D7%91-%D7%98%D7%A8%D7%99-%D7%9E%D7%94%D7%92%D7%95%D7%9C%D7%9F-3%25/p/P_522319",
+      "description": "חלב טרי מהגולן 3%",
+      "purchasable": null,
+      "stock": {
+        "stockLevelStatus": {
+          "code": "inStock",
+          "type": "StockLevelStatus"
+        },
+        "stockLevel": null,
+        "stockThreshold": null,
+        "available": null,
+        "reserved": null,
+        "invMethod": null,
+        "inventoryManagement": null,
+        "inventoryOnTheWay": null,
+        "minimalThreshold1": null,
+        "minimalThreshold2": null,
+        "warehouse": null,
+        "productCode": null
+      },
+      "futureStocks": null,
+      "availableForPickup": false,
+      "averageRating": null,
+      "numberOfReviews": 0,
+      "summary": "חלב טרי מהגולן 3% 1 ליטר",
+      "manufacturer": "זנלכל בע\"מ",
+      "variantType": null,
+      "price": {
+        "currencyIso": "ILS",
+        "value": 7.35,
+        "priceType": "BUY",
+        "formattedValue": "7.35 ₪",
+        "minQuantity": null,
+        "maxQuantity": null
+      },
+      "baseProduct": "P_522319",
+      "images": [
+        {
+          "imageType": "PRIMARY",
+          "format": "thumbnail",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_small/RQE22_S_P_522319_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "product",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_medium/RQE22_M_P_522319_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "small",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_small/RQE22_S_P_522319_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "medium",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_medium/RQE22_M_P_522319_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "large",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_large/RQE22_L_P_522319_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "zoom",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_zoom/RQE22_Z_P_522319_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "superZoom",
+          "url": "https://media.shufersal.co.il/product_images/default/Z_P_default.png",
+          "altText": "חלב טרי מהגולן 3%",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "zoom",
+          "url": "https://media.shufersal.co.il/product_images/default/Z_P_default.png",
+          "altText": "חלב טרי מהגולן 3%",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "large",
+          "url": "https://media.shufersal.co.il/product_images/default/L_P_default.png",
+          "altText": "חלב טרי מהגולן 3%",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "product",
+          "url": "https://media.shufersal.co.il/product_images/default/M_P_default.png",
+          "altText": "חלב טרי מהגולן 3%",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "thumbnail",
+          "url": "https://media.shufersal.co.il/product_images/default/S_P_default.png",
+          "altText": "חלב טרי מהגולן 3%",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "cartIcon",
+          "url": "https://media.shufersal.co.il/product_images/default/S_P_default.png",
+          "altText": "חלב טרי מהגולן 3%",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        }
+      ],
+      "categories": null,
+      "reviews": null,
+      "classifications": null,
+      "potentialPromotions": null,
+      "variantOptions": null,
+      "baseOptions": null,
+      "volumePricesFlag": false,
+      "volumePrices": null,
+      "productReferences": null,
+      "variantMatrix": null,
+      "priceRange": {
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "firstCategoryNameList": null,
+      "multidimensional": null,
+      "configurable": null,
+      "keywords": null,
+      "genders": null,
+      "sku": "522319",
+      "commercialDepartment": null,
+      "brand": {
+        "code": null,
+        "name": "מחלבות רמת הגולן"
+      },
+      "brandName": "מחלבות רמת הגולן",
+      "deliveryItem": null,
+      "associatedDeiveryItem": null,
+      "inventoryManagement": null,
+      "sellingMethod": {
+        "code": "BY_UNIT",
+        "type": "SellingMethodEnum"
+      },
+      "groupingCode": null,
+      "country": null,
+      "manufacturerInfo": null,
+      "privateLabel": false,
+      "newProduct": false,
+      "showOnSite": null,
+      "showOnMobile": null,
+      "searchable": null,
+      "indexable": null,
+      "packagingType": null,
+      "sourceOfSupply": "DIRECT",
+      "productType": null,
+      "adultsOnly": false,
+      "giftProduct": null,
+      "productSet": null,
+      "minOrderWeight": null,
+      "maxOrderWeight": 100,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 100,
+      "food": true,
+      "ignoreERPCategory": null,
+      "stockReservationMethod": null,
+      "ean": null,
+      "popularityRanking": null,
+      "pricePerUnit": {
+        "currencyIso": "ILS",
+        "value": 0.74,
+        "priceType": "BUY",
+        "formattedValue": "0.74 ₪",
+        "minQuantity": null,
+        "maxQuantity": null
+      },
+      "categoryPrice": {
+        "currencyIso": "ILS",
+        "value": 7.35,
+        "priceType": "BUY",
+        "formattedValue": "7.35 ₪",
+        "minQuantity": null,
+        "maxQuantity": null
+      },
+      "pricePerUnitWithoutDiscount": null,
+      "valueForComparison": 100,
+      "unitForComparison": "מ\"ל",
+      "unitDescription": "1 ליטר",
+      "depositPrice": null,
+      "gallery360Images": null,
+      "gallery360Link": null,
+      "galleryAudios": null,
+      "galleryPdfs": null,
+      "galleryVideos": null,
+      "generalVideos": null,
+      "links": null,
+      "icon": {
+        "imageType": null,
+        "format": null,
+        "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/prod/product_characteristics_images/ABC25_PD7.png",
+        "altText": "מוצר בפיקוח",
+        "galleryIndex": null,
+        "width": null,
+        "code": null,
+        "color": null,
+        "textColor": null,
+        "rank": null
+      },
+      "numberContentUnits": null,
+      "unit": null,
+      "deliveryTime": null,
+      "commercialCategoryGroup": null,
+      "commercialCategorySubGroup": null,
+      "promotions": null,
+      "productPriceGroup": null,
+      "secondLevelCategory": "מוצרים בפיקוח",
+      "cartStatus": {
+        "inCart": false,
+        "qty": null,
+        "sellingMethod": null,
+        "comment": null,
+        "cartEntryNumber": null
+      },
+      "promotionsDisplay": null,
+      "promotionMsg": null,
+      "promotionCharacteristicsImg": null,
+      "promotionCodes": [],
+      "mainPromotionCode": null,
+      "promotionCount": null,
+      "promotionCharacteristicDescription": null,
+      "allCategoryCodes": [
+        "A1501",
+        "A010701",
+        "A150101",
+        "categories",
+        "A",
+        "A15",
+        "A0107",
+        "A01"
+      ],
+      "effectiveMinQuantity": null,
+      "effectivePrice": null,
+      "effectivePricePerUnit": null,
+      "remarks": null,
+      "weightConversion": null,
+      "baseProductImageLarge": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_large/RQE22_L_P_522319_1.png",
+      "baseProductImageMedium": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_medium/RQE22_M_P_522319_1.png",
+      "baseProductImageSmall": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_small/RQE22_S_P_522319_1.png",
+      "baseProductDescription": "חלב טרי מהגולן 3%",
+      "coordinationType": null,
+      "canonical": null,
+      "supply": null,
+      "responsibility": null,
+      "noIndex": null,
+      "longTail": false,
+      "isBeProduct": null,
+      "leafletLink": null,
+      "modifiable": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "calories": 60,
+      "fats": 3,
+      "healthy": null,
+      "sodium": 40,
+      "sugar": null,
+      "weightIncrement": null,
+      "maxWeight": null,
+      "minWeight": null,
+      "healthAttributes": [
+        {
+          "code": "PRESERVATIVES_FREE",
+          "type": "HealthAttributesEnum"
+        }
+      ],
+      "healthRecommendation": null
+    },
+    {
+      "code": "P_4131074",
+      "name": "חלב בקרטון 3% שומן",
+      "url": "/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%95%D7%AA/%D7%A1%D7%95%D7%A4%D7%A8%D7%9E%D7%A8%D7%A7%D7%98/%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%9C%D7%91-%D7%95%D7%91%D7%99%D7%A6%D7%99%D7%9D/%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%9C%D7%91-%D7%95%D7%91%D7%99%D7%A6%D7%99%D7%9D/%D7%97%D7%9C%D7%91-%D7%98%D7%A8%D7%99/%D7%97%D7%9C%D7%91-%D7%91%D7%A7%D7%A8%D7%98%D7%95%D7%9F-3%25-%D7%A9%D7%95%D7%9E%D7%9F/p/P_4131074",
+      "description": "חלב בקרטון 3% שומן",
+      "purchasable": null,
+      "stock": {
+        "stockLevelStatus": {
+          "code": "inStock",
+          "type": "StockLevelStatus"
+        },
+        "stockLevel": null,
+        "stockThreshold": null,
+        "available": null,
+        "reserved": null,
+        "invMethod": null,
+        "inventoryManagement": null,
+        "inventoryOnTheWay": null,
+        "minimalThreshold1": null,
+        "minimalThreshold2": null,
+        "warehouse": null,
+        "productCode": null
+      },
+      "futureStocks": null,
+      "availableForPickup": false,
+      "averageRating": null,
+      "numberOfReviews": 0,
+      "summary": "חלב בקרטון 3% שומן 1 ל'",
+      "manufacturer": "תנובה בע\"מ",
+      "variantType": null,
+      "price": {
+        "currencyIso": "ILS",
+        "value": 7.35,
+        "priceType": "BUY",
+        "formattedValue": "7.35 ₪",
+        "minQuantity": null,
+        "maxQuantity": null
+      },
+      "baseProduct": "P_4131074",
+      "images": [
+        {
+          "imageType": "PRIMARY",
+          "format": "thumbnail",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_small/AAL20_S_P_4131074_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "product",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_medium/AAL20_M_P_4131074_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "small",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_small/AAL20_S_P_4131074_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "medium",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_medium/AAL20_M_P_4131074_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "large",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_large/AAL20_L_P_4131074_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "zoom",
+          "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_zoom/AAL20_Z_P_4131074_1.png",
+          "altText": null,
+          "galleryIndex": null,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "superZoom",
+          "url": "https://media.shufersal.co.il/product_images/default/Z_P_default.png",
+          "altText": "חלב בקרטון 3% שומן",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "zoom",
+          "url": "https://media.shufersal.co.il/product_images/default/Z_P_default.png",
+          "altText": "חלב בקרטון 3% שומן",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "large",
+          "url": "https://media.shufersal.co.il/product_images/default/L_P_default.png",
+          "altText": "חלב בקרטון 3% שומן",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "product",
+          "url": "https://media.shufersal.co.il/product_images/default/M_P_default.png",
+          "altText": "חלב בקרטון 3% שומן",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "thumbnail",
+          "url": "https://media.shufersal.co.il/product_images/default/S_P_default.png",
+          "altText": "חלב בקרטון 3% שומן",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        },
+        {
+          "imageType": "PRIMARY",
+          "format": "cartIcon",
+          "url": "https://media.shufersal.co.il/product_images/default/S_P_default.png",
+          "altText": "חלב בקרטון 3% שומן",
+          "galleryIndex": 0,
+          "width": null,
+          "code": null,
+          "color": null,
+          "textColor": null,
+          "rank": null
+        }
+      ],
+      "categories": null,
+      "reviews": null,
+      "classifications": null,
+      "potentialPromotions": null,
+      "variantOptions": null,
+      "baseOptions": null,
+      "volumePricesFlag": false,
+      "volumePrices": null,
+      "productReferences": null,
+      "variantMatrix": null,
+      "priceRange": {
+        "minPrice": null,
+        "maxPrice": null
+      },
+      "firstCategoryNameList": null,
+      "multidimensional": null,
+      "configurable": null,
+      "keywords": null,
+      "genders": null,
+      "sku": "4131074",
+      "commercialDepartment": null,
+      "brand": {
+        "code": null,
+        "name": "תנובה"
+      },
+      "brandName": "תנובה",
+      "deliveryItem": null,
+      "associatedDeiveryItem": null,
+      "inventoryManagement": null,
+      "sellingMethod": {
+        "code": "BY_UNIT",
+        "type": "SellingMethodEnum"
+      },
+      "groupingCode": null,
+      "country": null,
+      "manufacturerInfo": null,
+      "privateLabel": false,
+      "newProduct": false,
+      "showOnSite": null,
+      "showOnMobile": null,
+      "searchable": null,
+      "indexable": null,
+      "packagingType": null,
+      "sourceOfSupply": "DIRECT",
+      "productType": null,
+      "adultsOnly": false,
+      "giftProduct": null,
+      "productSet": null,
+      "minOrderWeight": null,
+      "maxOrderWeight": 100,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 100,
+      "food": true,
+      "ignoreERPCategory": null,
+      "stockReservationMethod": null,
+      "ean": null,
+      "popularityRanking": null,
+      "pricePerUnit": {
+        "currencyIso": "ILS",
+        "value": 0.74,
+        "priceType": "BUY",
+        "formattedValue": "0.74 ₪",
+        "minQuantity": null,
+        "maxQuantity": null
+      },
+      "categoryPrice": {
+        "currencyIso": "ILS",
+        "value": 7.35,
+        "priceType": "BUY",
+        "formattedValue": "7.35 ₪",
+        "minQuantity": null,
+        "maxQuantity": null
+      },
+      "pricePerUnitWithoutDiscount": null,
+      "valueForComparison": 100,
+      "unitForComparison": "מ\"ל",
+      "unitDescription": "1 ליטר",
+      "depositPrice": null,
+      "gallery360Images": null,
+      "gallery360Link": null,
+      "galleryAudios": null,
+      "galleryPdfs": null,
+      "galleryVideos": null,
+      "generalVideos": null,
+      "links": null,
+      "icon": {
+        "imageType": null,
+        "format": null,
+        "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/prod/product_characteristics_images/ABC25_PD7.png",
+        "altText": "מוצר בפיקוח",
+        "galleryIndex": null,
+        "width": null,
+        "code": null,
+        "color": null,
+        "textColor": null,
+        "rank": null
+      },
+      "numberContentUnits": null,
+      "unit": null,
+      "deliveryTime": null,
+      "commercialCategoryGroup": null,
+      "commercialCategorySubGroup": null,
+      "promotions": null,
+      "productPriceGroup": null,
+      "secondLevelCategory": "מוצרים בפיקוח",
+      "cartStatus": {
+        "inCart": false,
+        "qty": null,
+        "sellingMethod": null,
+        "comment": null,
+        "cartEntryNumber": null
+      },
+      "promotionsDisplay": null,
+      "promotionMsg": null,
+      "promotionCharacteristicsImg": null,
+      "promotionCodes": [],
+      "mainPromotionCode": null,
+      "promotionCount": null,
+      "promotionCharacteristicDescription": null,
+      "allCategoryCodes": [
+        "A1501",
+        "A010701",
+        "A150101",
+        "categories",
+        "A",
+        "A15",
+        "A0107",
+        "A01"
+      ],
+      "effectiveMinQuantity": null,
+      "effectivePrice": null,
+      "effectivePricePerUnit": null,
+      "remarks": null,
+      "weightConversion": null,
+      "baseProductImageLarge": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_large/AAL20_L_P_4131074_1.png",
+      "baseProductImageMedium": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_medium/AAL20_M_P_4131074_1.png",
+      "baseProductImageSmall": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_small/AAL20_S_P_4131074_1.png",
+      "baseProductDescription": "חלב בקרטון 3% שומן",
+      "coordinationType": null,
+      "canonical": null,
+      "supply": null,
+      "responsibility": null,
+      "noIndex": null,
+      "longTail": false,
+      "isBeProduct": null,
+      "leafletLink": null,
+      "modifiable": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "calories": 60,
+      "fats": 3,
+      "healthy": null,
+      "sodium": 50,
+      "sugar": null,
+      "weightIncrement": null,
+      "maxWeight": null,
+      "minWeight": null,
+      "healthAttributes": [
+        {
+          "code": "GLUTEN_FREE",
+          "type": "HealthAttributesEnum"
+        }
+      ],
+      "healthRecommendation": null
+    }
+  ],
+  "pagination": {
+    "pageSize": 2,
+    "currentPage": 0,
+    "sort": "relevance",
+    "numberOfPages": 454,
+    "totalNumberOfResults": 908
+  },
+  "facets": [
+    {
+      "code": "categories-2",
+      "name": "קטגוריה",
+      "priority": 100,
+      "category": false,
+      "multiSelect": true,
+      "visible": true,
+      "topValues": null,
+      "values": [
+        {
+          "code": "A15",
+          "name": "מוצרים בפיקוח",
+          "count": 8,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA15",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A15"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A01",
+          "name": "מוצרי חלב וביצים",
+          "count": 484,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA01",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A01"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A25",
+          "name": "חטיפים מתוקים ודגני בוקר",
+          "count": 183,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA25",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A25"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A28",
+          "name": "אורגני ובריאות",
+          "count": 124,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA28",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A28"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A36",
+          "name": "מעושר בחלבון",
+          "count": 120,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA36",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A36"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A46",
+          "name": "חנוכה בשופרסל Online",
+          "count": 73,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA46",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A46"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A31",
+          "name": "פארם וטיפוח",
+          "count": 71,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA31",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A31"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A38",
+          "name": "ויטמינים ותוספי תזונה ",
+          "count": 71,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA38",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A38"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "B06",
+          "name": "ויטמינים ותוספי תזונה",
+          "count": 71,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AB06",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:B06"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A57",
+          "name": "חורף חם",
+          "count": 70,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA57",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A57"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "F10",
+          "name": "מוצרי מקרר וביצים",
+          "count": 67,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AF10",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:F10"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A32",
+          "name": "עולם התינוקות",
+          "count": 58,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA32",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A32"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "B08",
+          "name": "תינוקות וילדים",
+          "count": 53,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AB08",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:B08"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A24",
+          "name": "רשימות",
+          "count": 49,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA24",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A24"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "F05",
+          "name": "דגנים חטיפים מתוקים ומשקאות",
+          "count": 45,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AF05",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:F05"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A13",
+          "name": "יינות משקאות כהליים ותירוש",
+          "count": 35,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA13",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A13"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A22",
+          "name": "בישול אפיה ושימורים",
+          "count": 29,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA22",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A22"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "G02",
+          "name": "חשמל למטבח",
+          "count": 28,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AG02",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:G02"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A91",
+          "name": "בלעדי באונליין",
+          "count": 26,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA91",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A91"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A10",
+          "name": "לחמים ומוצרי מאפה",
+          "count": 23,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA10",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A10"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A51",
+          "name": "SUPER SALE",
+          "count": 20,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA51",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A51"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A16",
+          "name": "מזון מהמקרר ומהמקפיא",
+          "count": 19,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA16",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A16"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "B03",
+          "name": "טיפוח פנים",
+          "count": 16,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AB03",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:B03"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "F13",
+          "name": "ללא תוספת סוכר",
+          "count": 15,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AF13",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:F13"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A45",
+          "name": "חגי תשרי",
+          "count": 10,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA45",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A45"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A04",
+          "name": "פירות וירקות",
+          "count": 9,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA04",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A04"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "B09",
+          "name": "טיפוח הגוף והשיער",
+          "count": 8,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AB09",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:B09"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "F12",
+          "name": "ללא גלוטן",
+          "count": 7,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AF12",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:F12"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "B04",
+          "name": "רחצה והגיינה",
+          "count": 6,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AB04",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:B04"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "A29",
+          "name": "SBOX ומבצעי אשראי",
+          "count": 4,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AA29",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:A29"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "F03",
+          "name": "בישול אפיה ממרחים ושימורים",
+          "count": 4,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AF03",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:F03"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "F11",
+          "name": "מן המקפיא",
+          "count": 4,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AF11",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:F11"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "C99",
+          "name": "BLACK FRIDAY",
+          "count": 3,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AC99",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:C99"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "G14",
+          "name": "מטבח, אירוח וחד פעמי",
+          "count": 3,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AG14",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:G14"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "G99",
+          "name": "הכל לבית – במשלוח של הסופר ",
+          "count": 3,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AG99",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:G99"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "F07",
+          "name": "לחם, קרקרים ופריכיות",
+          "count": 2,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AF07",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:F07"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "B01",
+          "name": "דרמוקוסמטיקה",
+          "count": 1,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AB01",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:B01"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "G29",
+          "name": " מתחדשים עם PILOT ",
+          "count": 1,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AG29",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:G29"
+            }
+          },
+          "selected": false
+        },
+        {
+          "code": "G30",
+          "name": "מותגים מובילים",
+          "count": 1,
+          "query": {
+            "url": "/search?q=%D7%97%D7%9C%D7%91%3Arelevance%3Acategories-2%3AG30",
+            "query": {
+              "value": "&#x5d7;&#x5dc;&#x5d1;:relevance:categories-2:G30"
+            }
+          },
+          "selected": false
+        }
+      ]
+    }
+  ]
+}

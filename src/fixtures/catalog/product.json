@@ -1,0 +1,708 @@
+{
+  "code": "P_522319",
+  "name": "חלב טרי מהגולן 3%",
+  "url": "/%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%95%D7%AA/%D7%A1%D7%95%D7%A4%D7%A8%D7%9E%D7%A8%D7%A7%D7%98/%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%9C%D7%91-%D7%95%D7%91%D7%99%D7%A6%D7%99%D7%9D/%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%9C%D7%91-%D7%95%D7%91%D7%99%D7%A6%D7%99%D7%9D/%D7%97%D7%9C%D7%91-%D7%98%D7%A8%D7%99/%D7%97%D7%9C%D7%91-%D7%98%D7%A8%D7%99-%D7%9E%D7%94%D7%92%D7%95%D7%9C%D7%9F-3%25/p/P_522319",
+  "description": "חלב טרי מהגולן 3%",
+  "purchasable": true,
+  "stock": {
+    "stockLevelStatus": {
+      "code": "inStock",
+      "type": "StockLevelStatus"
+    },
+    "stockLevel": null,
+    "stockThreshold": null,
+    "available": null,
+    "reserved": null,
+    "invMethod": null,
+    "inventoryManagement": null,
+    "inventoryOnTheWay": null,
+    "minimalThreshold1": null,
+    "minimalThreshold2": null,
+    "warehouse": null,
+    "productCode": null
+  },
+  "futureStocks": null,
+  "availableForPickup": null,
+  "averageRating": null,
+  "numberOfReviews": null,
+  "summary": null,
+  "manufacturer": null,
+  "variantType": null,
+  "price": {
+    "currencyIso": "ILS",
+    "value": 7.35,
+    "priceType": "BUY",
+    "formattedValue": "7.35 ₪",
+    "minQuantity": null,
+    "maxQuantity": null
+  },
+  "baseProduct": null,
+  "images": [
+    {
+      "imageType": "GALLERY",
+      "format": "superZoom",
+      "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_zoom/RQE22_Z_P_522319_1.png",
+      "altText": "חלב טרי מהגולן 3%",
+      "galleryIndex": 0,
+      "width": null,
+      "code": "Z_P_522319_1",
+      "color": null,
+      "textColor": null,
+      "rank": null
+    },
+    {
+      "imageType": "GALLERY",
+      "format": "large",
+      "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_large/RQE22_L_P_522319_1.png",
+      "altText": "חלב טרי מהגולן 3%",
+      "galleryIndex": 0,
+      "width": null,
+      "code": "L_P_522319_1",
+      "color": null,
+      "textColor": null,
+      "rank": null
+    },
+    {
+      "imageType": "GALLERY",
+      "format": "zoom",
+      "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_zoom/RQE22_Z_P_522319_1.png",
+      "altText": "חלב טרי מהגולן 3%",
+      "galleryIndex": 0,
+      "width": null,
+      "code": "Z_P_522319_1",
+      "color": null,
+      "textColor": null,
+      "rank": null
+    },
+    {
+      "imageType": "GALLERY",
+      "format": "product",
+      "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_medium/RQE22_M_P_522319_1.png",
+      "altText": "חלב טרי מהגולן 3%",
+      "galleryIndex": 0,
+      "width": null,
+      "code": "M_P_522319_1",
+      "color": null,
+      "textColor": null,
+      "rank": null
+    },
+    {
+      "imageType": "GALLERY",
+      "format": "thumbnail",
+      "url": "https://res.cloudinary.com/shufersal/image/upload/f_auto,q_auto/v1551800922/prod/product_images/products_small/RQE22_S_P_522319_1.png",
+      "altText": "חלב טרי מהגולן 3%",
+      "galleryIndex": 0,
+      "width": null,
+      "code": "S_P_522319_1",
+      "color": null,
+      "textColor": null,
+      "rank": null
+    },
+    {
+      "imageType": "GALLERY",
+      "format": "cartIcon",
+      "url": "https://media.shufersal.co.il/product_images/default/S_P_default.png",
+      "altText": "חלב טרי מהגולן 3%",
+      "galleryIndex": 0,
+      "width": null,
+      "code": null,
+      "color": null,
+      "textColor": null,
+      "rank": null
+    }
+  ],
+  "categories": null,
+  "reviews": null,
+  "classifications": [
+    {
+      "code": "125",
+      "name": "אלרגנים",
+      "features": [
+        {
+          "code": "miglogClassificationSystem/1.0/125.125_125",
+          "name": "אלרגנים",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": null,
+          "featureValues": [
+            {
+              "value": "חלב",
+              "unit": {
+                "symbol": "0",
+                "name": "מכיל אלרגן",
+                "unitType": "50"
+              }
+            }
+          ],
+          "visibility": true
+        }
+      ],
+      "visibility": true
+    },
+    {
+      "code": "120",
+      "name": "כשרויות",
+      "features": [
+        {
+          "code": "miglogClassificationSystem/1.0/120.305_120",
+          "name": "פסח",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": null,
+          "featureValues": [
+            {
+              "value": "קטניות",
+              "unit": null
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/120.304_120",
+          "name": "חלבי/בשרי/פרווה",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": null,
+          "featureValues": [
+            {
+              "value": "חלבי",
+              "unit": null
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/120.307_120",
+          "name": "כשרות",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": null,
+          "featureValues": [
+            {
+              "value": "הרב רובין",
+              "unit": null
+            }
+          ],
+          "visibility": true
+        }
+      ],
+      "visibility": true
+    },
+    {
+      "code": "115",
+      "name": "סימולי בריאות",
+      "features": [
+        {
+          "code": "miglogClassificationSystem/1.0/115.115_115",
+          "name": "סימולי בריאות",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": null,
+          "featureValues": [
+            {
+              "value": "115_108",
+              "unit": null
+            }
+          ],
+          "visibility": true
+        }
+      ],
+      "visibility": true
+    },
+    {
+      "code": "110",
+      "name": "רכיבים",
+      "features": [
+        {
+          "code": "miglogClassificationSystem/1.0/110.1_110",
+          "name": "רכיבים",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": null,
+          "featureValues": [
+            {
+              "value": "חלב",
+              "unit": null
+            }
+          ],
+          "visibility": true
+        }
+      ],
+      "visibility": true
+    },
+    {
+      "code": "111",
+      "name": "ערכים תזונתיים",
+      "features": [
+        {
+          "code": "miglogClassificationSystem/1.0/111.144_111",
+          "name": "סוכרים מתוך פחמימות",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "גרם",
+            "unitType": "G"
+          },
+          "featureValues": [
+            {
+              "value": "5",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.201_111",
+          "name": "אנרגיה",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "קל",
+            "unitType": "KAL"
+          },
+          "featureValues": [
+            {
+              "value": "60",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.202_111",
+          "name": "חלבונים",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "גרם",
+            "unitType": "G"
+          },
+          "featureValues": [
+            {
+              "value": "3.3",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.203_111",
+          "name": "פחמימות",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "גרם",
+            "unitType": "G"
+          },
+          "featureValues": [
+            {
+              "value": "5",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.204_111",
+          "name": "שומנים",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "גרם",
+            "unitType": "G"
+          },
+          "featureValues": [
+            {
+              "value": "3",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.206_111",
+          "name": "כולסטרול",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "מג",
+            "unitType": "MG"
+          },
+          "featureValues": [
+            {
+              "value": "9",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.207_111",
+          "name": "נתרן",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "מג",
+            "unitType": "MG"
+          },
+          "featureValues": [
+            {
+              "value": "40",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.205_111",
+          "name": "מתוכם שומן רווי",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "גרם",
+            "unitType": "G"
+          },
+          "featureValues": [
+            {
+              "value": "1.8",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.209_111",
+          "name": "חומצות שומן טרנס",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "גרם",
+            "unitType": "G"
+          },
+          "featureValues": [
+            {
+              "value": "פחות מ 0.5",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        },
+        {
+          "code": "miglogClassificationSystem/1.0/111.212_111",
+          "name": "סידן",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "מג",
+            "unitType": "MG"
+          },
+          "featureValues": [
+            {
+              "value": "100",
+              "unit": {
+                "symbol": "0",
+                "name": "100 גרם",
+                "unitType": "1"
+              }
+            }
+          ],
+          "visibility": true
+        }
+      ],
+      "visibility": true
+    },
+    {
+      "code": "127",
+      "name": "BOOSTING_CLASS",
+      "features": [
+        {
+          "code": "miglogClassificationSystem/1.0/127.1_127",
+          "name": "דירוג פריט",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": {
+            "symbol": "0",
+            "name": "יח",
+            "unitType": "PC"
+          },
+          "featureValues": [
+            {
+              "value": "489",
+              "unit": null
+            }
+          ],
+          "visibility": true
+        }
+      ],
+      "visibility": true
+    },
+    {
+      "code": "144",
+      "name": "מאפיינים כלליים",
+      "features": [
+        {
+          "code": "miglogClassificationSystem/1.0/144.11_144",
+          "name": "דורש קרחום",
+          "description": null,
+          "type": null,
+          "range": false,
+          "comparable": true,
+          "featureUnit": null,
+          "featureValues": [
+            {
+              "value": "true",
+              "unit": null
+            }
+          ],
+          "visibility": false
+        }
+      ],
+      "visibility": false
+    }
+  ],
+  "potentialPromotions": null,
+  "variantOptions": null,
+  "baseOptions": [],
+  "volumePricesFlag": null,
+  "volumePrices": null,
+  "productReferences": null,
+  "variantMatrix": null,
+  "priceRange": null,
+  "firstCategoryNameList": null,
+  "multidimensional": null,
+  "configurable": false,
+  "keywords": null,
+  "genders": null,
+  "sku": "522319",
+  "commercialDepartment": {
+    "code": "21",
+    "name": "מוצרי בסיס"
+  },
+  "brand": {
+    "code": "2533",
+    "name": "מחלבות רמת הגולן"
+  },
+  "brandName": "מחלבות רמת הגולן",
+  "deliveryItem": false,
+  "associatedDeiveryItem": null,
+  "inventoryManagement": "SHF",
+  "sellingMethod": {
+    "code": "BY_UNIT",
+    "type": "SellingMethodEnum"
+  },
+  "groupingCode": null,
+  "country": {
+    "isocode": "IL",
+    "name": "ישראל"
+  },
+  "manufacturerInfo": {
+    "code": "243",
+    "name": "זנלכל בע\"מ"
+  },
+  "privateLabel": false,
+  "newProduct": false,
+  "showOnSite": true,
+  "showOnMobile": true,
+  "searchable": true,
+  "indexable": true,
+  "packagingType": null,
+  "sourceOfSupply": "DIRECT",
+  "productType": "PRODUCT",
+  "adultsOnly": false,
+  "giftProduct": false,
+  "productSet": null,
+  "minOrderWeight": null,
+  "maxOrderWeight": 100,
+  "minOrderQuantity": 1,
+  "maxOrderQuantity": 100,
+  "food": true,
+  "ignoreERPCategory": true,
+  "stockReservationMethod": "FOOD",
+  "ean": null,
+  "popularityRanking": null,
+  "pricePerUnit": {
+    "currencyIso": "ILS",
+    "value": 0.74,
+    "priceType": "BUY",
+    "formattedValue": "0.74 ₪",
+    "minQuantity": null,
+    "maxQuantity": null
+  },
+  "categoryPrice": {
+    "currencyIso": "ILS",
+    "value": 7.35,
+    "priceType": "BUY",
+    "formattedValue": "7.35 ₪",
+    "minQuantity": null,
+    "maxQuantity": null
+  },
+  "pricePerUnitWithoutDiscount": {
+    "currencyIso": "ILS",
+    "value": 0.74,
+    "priceType": "BUY",
+    "formattedValue": "0.74 ₪",
+    "minQuantity": null,
+    "maxQuantity": null
+  },
+  "valueForComparison": 100,
+  "unitForComparison": "מ\"ל",
+  "unitDescription": "1 ליטר",
+  "depositPrice": 0,
+  "gallery360Images": null,
+  "gallery360Link": null,
+  "galleryAudios": null,
+  "galleryPdfs": null,
+  "galleryVideos": null,
+  "generalVideos": null,
+  "links": [],
+  "icon": null,
+  "numberContentUnits": 1,
+  "unit": {
+    "code": "L",
+    "name": "ליטר",
+    "conversion": 1,
+    "type": "unit"
+  },
+  "deliveryTime": null,
+  "commercialCategoryGroup": {
+    "code": "549",
+    "name": "חלב טרי"
+  },
+  "commercialCategorySubGroup": {
+    "code": "549_2",
+    "name": "00002-חלב טרי בקרטון"
+  },
+  "promotions": null,
+  "productPriceGroup": null,
+  "secondLevelCategory": "מוצרי חלב וביצים",
+  "cartStatus": {
+    "inCart": false,
+    "qty": null,
+    "sellingMethod": null,
+    "comment": null,
+    "cartEntryNumber": null
+  },
+  "promotionsDisplay": null,
+  "promotionMsg": null,
+  "promotionCharacteristicsImg": null,
+  "promotionCodes": [],
+  "mainPromotionCode": null,
+  "promotionCount": null,
+  "promotionCharacteristicDescription": null,
+  "allCategoryCodes": ["A010701", "A0107", "A01", "A"],
+  "effectiveMinQuantity": 0,
+  "effectivePrice": 7.35,
+  "effectivePricePerUnit": 0.74,
+  "remarks": null,
+  "weightConversion": null,
+  "baseProductImageLarge": null,
+  "baseProductImageMedium": null,
+  "baseProductImageSmall": null,
+  "baseProductDescription": null,
+  "coordinationType": null,
+  "canonical": null,
+  "supply": null,
+  "responsibility": null,
+  "noIndex": null,
+  "longTail": false,
+  "isBeProduct": null,
+  "leafletLink": null,
+  "modifiable": true,
+  "metaTitle": null,
+  "metaDescription": "חלב טרי מהגולן 3%",
+  "calories": 60,
+  "fats": 3,
+  "healthy": false,
+  "sodium": 40,
+  "sugar": null,
+  "weightIncrement": null,
+  "maxWeight": null,
+  "minWeight": null,
+  "healthAttributes": [
+    {
+      "code": "PRESERVATIVES_FREE",
+      "type": "HealthAttributesEnum"
+    }
+  ],
+  "healthRecommendation": null
+}

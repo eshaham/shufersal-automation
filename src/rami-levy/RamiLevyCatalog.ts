@@ -1,6 +1,8 @@
 import { findProductsByBarcodes } from '../core/barcodes';
 import { CookieJar } from '../core/CookieJar';
+import type { ProductCatalog } from '../core/GrocerySession';
 import { HttpTransport } from '../core/HttpTransport';
+import { RequestPacer } from '../core/RequestPacer';
 import { Product, SearchResults } from '../core/types';
 import { ramiLevyProductToProduct } from './mappers';
 import { RamiLevyCatalogResponse } from './types';
@@ -11,19 +13,7 @@ export const RAMI_LEVY_DEFAULT_STORE_ID = '331';
 const CATALOG_URL = `${RAMI_LEVY_SITE_URL}/api/catalog`;
 const DEFAULT_REQUEST_GAP_MS = 1_500;
 
-let nextRequestAt = 0;
-
-async function waitForRequestSlot(gapMs: number): Promise<void> {
-  if (gapMs <= 0) {
-    return;
-  }
-  const now = Date.now();
-  const slot = Math.max(now, nextRequestAt);
-  nextRequestAt = slot + gapMs;
-  if (slot > now) {
-    await new Promise((resolve) => setTimeout(resolve, slot - now));
-  }
-}
+const pacer = new RequestPacer();
 
 export interface RamiLevyCatalogOptions {
   storeId?: string;
@@ -31,7 +21,8 @@ export interface RamiLevyCatalogOptions {
   requestGapMs?: number;
 }
 
-export class RamiLevyCatalog {
+export class RamiLevyCatalog implements ProductCatalog {
+  readonly chain = 'rami-levy';
   readonly storeId: string;
   private readonly http: HttpTransport;
   private readonly requestGapMs: number;
@@ -84,6 +75,11 @@ export class RamiLevyCatalog {
     );
   }
 
+  async getProductByCode(productCode: string): Promise<Product | null> {
+    const products = await this.getProductsByCodes([productCode]);
+    return products.get(productCode) ?? null;
+  }
+
   getProductsByBarcodes(barcodes: string[]): Promise<Map<string, Product>> {
     return findProductsByBarcodes(
       (query, limit) => this.searchProducts(query, limit),
@@ -93,7 +89,7 @@ export class RamiLevyCatalog {
   }
 
   private async post(body: unknown): Promise<RamiLevyCatalogResponse> {
-    await waitForRequestSlot(this.requestGapMs);
+    await pacer.wait(this.requestGapMs);
     const result = await this.http.send(
       { method: 'POST', url: CATALOG_URL, body, headers: { Locale: 'he' } },
       'json',
