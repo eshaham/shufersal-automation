@@ -142,6 +142,22 @@ export interface RamiLevySessionData {
 
 export interface RamiLevySessionOptions {
   fetch?: typeof fetch;
+  catalogRequestGapMs?: number;
+}
+
+const DEFAULT_CATALOG_REQUEST_GAP_MS = 1_500;
+let nextCatalogRequestAt = 0;
+
+async function waitForCatalogSlot(gapMs: number): Promise<void> {
+  if (gapMs <= 0) {
+    return;
+  }
+  const now = Date.now();
+  const slot = Math.max(now, nextCatalogRequestAt);
+  nextCatalogRequestAt = slot + gapMs;
+  if (slot > now) {
+    await new Promise((resolve) => setTimeout(resolve, slot - now));
+  }
 }
 
 function tokenExpiry(token: string): string | undefined {
@@ -170,6 +186,7 @@ export class RamiLevySession
     BarcodeLookupSupport
 {
   private readonly http: HttpTransport;
+  private readonly catalogRequestGapMs: number;
   private storeId: string | undefined;
   private address: RamiLevyAddress | undefined;
   private editOrderId: number | null = null;
@@ -179,6 +196,8 @@ export class RamiLevySession
     options: RamiLevySessionOptions = {},
   ) {
     this.http = new HttpTransport(new CookieJar(), options.fetch);
+    this.catalogRequestGapMs =
+      options.catalogRequestGapMs ?? DEFAULT_CATALOG_REQUEST_GAP_MS;
     this.storeId = data.storeId;
   }
 
@@ -818,6 +837,9 @@ export class RamiLevySession
     url: string,
     body?: unknown,
   ): Promise<T> {
+    if (url.startsWith(`${RAMI_LEVY_SITE_URL}/api/catalog`)) {
+      await waitForCatalogSlot(this.catalogRequestGapMs);
+    }
     try {
       const result = await this.http.send(
         {
