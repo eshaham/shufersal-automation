@@ -65,7 +65,7 @@ function createSession(routes: Record<string, Route>) {
   });
   const session = new RamiLevySession(
     { token: fakeJwt(1_800_000_000), customerId: 77577 },
-    { fetch: fetchMock as typeof fetch },
+    { fetch: fetchMock as typeof fetch, catalogRequestGapMs: 0 },
   );
   return { session, sent };
 }
@@ -73,7 +73,7 @@ function createSession(routes: Record<string, Route>) {
 const customerRoute: Route = () => fixture('customer');
 
 describe('RamiLevySession', () => {
-  it('searches the catalog for the customer store with the login token', async () => {
+  it('searches the catalog for the customer store without the login token', async () => {
     const { session, sent } = createSession({
       'GET https://www-api.rami-levy.co.il/api/v2/site/clubs/customer/77577':
         customerRoute,
@@ -91,7 +91,7 @@ describe('RamiLevySession', () => {
       size: 3,
       from: 6,
     });
-    expect(search?.headers['EcomToken']).toBe(fakeJwt(1_800_000_000));
+    expect(search?.headers['EcomToken']).toBeUndefined();
     expect(search?.headers['Locale']).toBe('he');
     expect(results).toMatchObject({
       totalResults: 132,

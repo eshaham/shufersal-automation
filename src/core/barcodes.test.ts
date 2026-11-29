@@ -52,6 +52,20 @@ describe('findProductsByBarcodes', () => {
     expect(search).toHaveBeenCalledWith('111', 5);
   });
 
+  it('matches barcodes that differ only in leading zeros', async () => {
+    const search = jest.fn(() =>
+      Promise.resolve(results([product('padded', '0742259241901')])),
+    );
+
+    const found = await findProductsByBarcodes(
+      search,
+      ['742259241901'],
+      (barcode) => [barcode],
+    );
+
+    expect(found.get('742259241901')?.code).toBe('padded');
+  });
+
   it('tries each query until one finds the barcode', async () => {
     const search = jest.fn((query: string) =>
       Promise.resolve(

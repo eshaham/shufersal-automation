@@ -1,11 +1,7 @@
 import type { CookieData } from 'puppeteer-core';
 
-import {
-  BrowserPage,
-  ShufersalBot,
-  ShufersalSession,
-  WEBAPP_URL,
-} from './ShufersalBot';
+import { BrowserPage, ShufersalBot, ShufersalSession } from './ShufersalBot';
+import { WEBAPP_URL } from './shufersalUrls';
 import { AccountOrders, OrderInfo, OrderStatus } from './types';
 
 jest.mock('puppeteer-core', () => ({ __esModule: true, default: {} }));

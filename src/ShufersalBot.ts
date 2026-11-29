@@ -22,7 +22,6 @@ import {
   SerializedSessionData,
   ShufersalAccountOrders,
   ShufersalAvailableTimeSlotsResponse,
-  ShufersalBase,
   ShufersalCartEntryModify,
   ShufersalCartItemAdd,
   ShufersalCheckoutAuthResponse,
@@ -33,9 +32,7 @@ import {
   ShufersalOrderEntry,
   ShufersalPlaceOrderResponse,
   ShufersalProduct,
-  ShufersalProductImage,
   ShufersalProductSearchResponse,
-  ShufersalProductSearchResult,
   ShufersalSellingMethod,
   ShufersalTimeSlot,
 } from '~/types';
@@ -51,7 +48,7 @@ import puppeteer, {
   Page,
 } from 'puppeteer-core';
 
-import { barcodeFromShufersalCode, shufersalSearchQueries } from './barcode';
+import { shufersalSearchQueries } from './barcode';
 import {
   parseCartHtml,
   parseOrderCodeFromConfirmation,
@@ -76,11 +73,15 @@ import {
   HttpTransportOptions,
   LoginRedirectError,
 } from './core/HttpTransport';
-import { parsePackSize } from './core/packSize';
 import { createSessionProxy } from './core/SessionProxy';
 import { extractPromotionInfo } from './promotions';
 import { parseReceipt } from './receiptParser';
+import {
+  shufersalProductSearchResponseToSearchResults,
+  shufersalProductToProduct,
+} from './shufersalProducts';
 import { ShufersalSessionError } from './ShufersalSessionError';
+import { BASE_URL, WEBAPP_URL } from './shufersalUrls';
 
 dayjs.extend(customParseFormat);
 dayjs.extend(utc);
@@ -184,94 +185,11 @@ const SHUFERSAL_HTTP_OPTIONS: HttpTransportOptions = {
   isLoginRedirect: (location) => location.includes('/login'),
 };
 
-export const BASE_URL = 'https://www.shufersal.co.il';
-export const WEBAPP_URL = `${BASE_URL}/online/he`;
-
 const NAVIGATION_TIMEOUT = 30_000;
 const CART_PATH = '/cart/load?restoreCart=true';
 const SESSION_PAGE_PATH = '/wish-lists/main';
 const CSRF_REFRESH_PATH = '/timeSlot/preselection/getSelectedTimeslot';
 const CSRF_COOKIE = 'XSRF-TOKEN';
-
-function stripCategoryCodePrefix(
-  category: ShufersalBase | null,
-): ShufersalBase | null {
-  if (!category) {
-    return null;
-  }
-
-  const name = category.name.replace(/^\d+-/, '');
-
-  return {
-    code: category.code,
-    name,
-  };
-}
-
-function extractImageUrl(images?: ShufersalProductImage[]): string | undefined {
-  if (!images || images.length === 0) {
-    return undefined;
-  }
-
-  const largeImage = images.find(
-    (img) => img.format === 'large' && img.galleryIndex === 0,
-  );
-
-  return largeImage?.url;
-}
-
-function shufersalProductSearchResultToProduct(
-  result: ShufersalProductSearchResult,
-): Product {
-  const sellingMethod =
-    result.sellingMethod?.code === ShufersalSellingMethod.Unit
-      ? SellingMethod.Unit
-      : SellingMethod.Weight;
-
-  const mainCategory = stripCategoryCodePrefix(result.commercialCategoryGroup);
-  const subCategory = stripCategoryCodePrefix(
-    result.commercialCategorySubGroup,
-  );
-
-  const promotionCodes =
-    result.promotionCodes?.filter(Boolean) ??
-    result.promotions?.filter(Boolean) ??
-    [];
-
-  const effectivePrice = result.effectivePrice ?? result.price.value;
-
-  return {
-    code: result.code,
-    name: result.name,
-    description: result.description,
-    brand: result.brand,
-    mainCategory,
-    subCategory,
-    sellingMethod,
-    imageUrl: extractImageUrl(result.images),
-    inStock: result.stock.stockLevelStatus.code === 'inStock',
-    purchasable: result.purchasable ?? true,
-    price: effectivePrice,
-    formattedPrice: result.price.formattedValue,
-    priceWithoutDiscount: result.price.value,
-    depositPrice: result.depositPrice ?? undefined,
-    promotionCodes,
-    barcode: barcodeFromShufersalCode(result.code),
-    rawData: result,
-  };
-}
-
-function shufersalProductSearchResponseToSearchResults(
-  response: ShufersalProductSearchResponse,
-): SearchResults {
-  return {
-    results: response.results.map(shufersalProductSearchResultToProduct),
-    totalResults: response.pagination.totalNumberOfResults,
-    currentPage: response.pagination.currentPage,
-    totalPages: response.pagination.numberOfPages,
-    pageSize: response.pagination.pageSize,
-  };
-}
 
 function extractDeliveryDateTimeFromShufersalOrder(order: ShufersalOrder) {
   if (order.consignments.length !== 1) {
@@ -322,32 +240,6 @@ function shufersalAccountOrderToOrderInfo(
     isUpdatable: order.isUpdatable,
     isBeingUpdated,
     rawData: order,
-  };
-}
-
-function shufersalProductToProduct(product: ShufersalProduct): Product {
-  return {
-    code: product.code,
-    name: product.name,
-    description: product.description,
-    brand: product.brand,
-    mainCategory: stripCategoryCodePrefix(product.commercialCategoryGroup),
-    subCategory: stripCategoryCodePrefix(product.commercialCategorySubGroup),
-    sellingMethod:
-      product.sellingMethod.code === ShufersalSellingMethod.Unit
-        ? SellingMethod.Unit
-        : SellingMethod.Weight,
-    imageUrl: extractImageUrl(product.images),
-    inStock: product.stock.stockLevelStatus.code === 'inStock',
-    purchasable: product.showOnSite || product.showOnMobile,
-    price: product.effectivePrice,
-    formattedPrice: product.price.formattedValue,
-    priceWithoutDiscount: product.price.value,
-    depositPrice: product.depositPrice ?? undefined,
-    promotionCodes: product.promotionCodes,
-    barcode: barcodeFromShufersalCode(product.code),
-    packSize: parsePackSize(product.unitDescription),
-    rawData: product,
   };
 }
 

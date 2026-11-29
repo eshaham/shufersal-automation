@@ -31,6 +31,10 @@ export function normalizeBarcode(raw: string): string | undefined {
   return hasValidCheckDigit(barcode) ? barcode : undefined;
 }
 
+function sameBarcode(a: string | undefined, b: string): boolean {
+  return a?.replace(/^0+/, '') === b.replace(/^0+/, '');
+}
+
 export type ProductSearch = (
   query: string,
   limit: number,
@@ -48,7 +52,9 @@ export async function findProductsByBarcodes(
   for (const barcode of unique) {
     for (const query of queriesFor(barcode)) {
       const { results } = await search(query, BARCODE_SEARCH_LIMIT);
-      const match = results.find((product) => product.barcode === barcode);
+      const match = results.find((product) =>
+        sameBarcode(product.barcode, barcode),
+      );
       if (match) {
         found.set(barcode, match);
         break;

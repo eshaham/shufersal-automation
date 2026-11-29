@@ -13,7 +13,7 @@ import type {
   PendingCodeLogin,
 } from '../core/GrocerySession';
 import type { SerializedSessionData } from '../core/types';
-import { RAMI_LEVY_SITE_URL } from './RamiLevySession';
+import { RAMI_LEVY_SITE_URL } from './RamiLevyCatalog';
 
 const LOGIN_PATH = '/api/v2/site/auth/login';
 const RECAPTCHA_CHALLENGE_FRAME = 'iframe[src*="recaptcha/api2/bframe"]';

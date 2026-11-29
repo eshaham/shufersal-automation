@@ -17,19 +17,28 @@ import type {
   SerializedSessionData,
 } from './types';
 
-export interface GrocerySession extends DiagnosableSession {
-  performLogin(): Promise<void>;
-  restore(): Promise<void>;
-  verifySessionAlive(): Promise<void>;
-  serialize(): Promise<SerializedSessionData>;
-  close(): Promise<void>;
+export type CatalogChain = 'shufersal' | 'rami-levy';
 
+export interface ProductLookup {
   searchProducts(
     query: string,
     limit?: number,
     page?: number,
   ): Promise<SearchResults>;
   getProductByCode(productCode: string): Promise<Product | null>;
+}
+
+export interface ProductCatalog extends ProductLookup, BarcodeLookupSupport {
+  readonly chain: CatalogChain;
+  getProductsByCodes(productCodes: string[]): Promise<Map<string, Product>>;
+}
+
+export interface GrocerySession extends DiagnosableSession, ProductLookup {
+  performLogin(): Promise<void>;
+  restore(): Promise<void>;
+  verifySessionAlive(): Promise<void>;
+  serialize(): Promise<SerializedSessionData>;
+  close(): Promise<void>;
 
   getOrders(options?: OrderLookupOptions): Promise<AccountOrders>;
   getOrderDetails(

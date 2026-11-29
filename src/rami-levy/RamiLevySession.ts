@@ -1,4 +1,3 @@
-import { findProductsByBarcodes } from '../core/barcodes';
 import { CookieJar } from '../core/CookieJar';
 import type {
   BarcodeLookupSupport,
@@ -34,17 +33,16 @@ import {
   cartLineToExistingCartItem,
   cartModifications,
   orderDetailsToOrderDetails,
-  ramiLevyProductToProduct,
   reservationToTimeSlot,
   SLOT_CODE_SEPARATOR,
   splitOrders,
   stripToTimeSlot,
 } from './mappers';
+import { RAMI_LEVY_SITE_URL, RamiLevyCatalog } from './RamiLevyCatalog';
 import {
   RamiLevyAddress,
   RamiLevyCard,
   RamiLevyCartResponse,
-  RamiLevyCatalogResponse,
   RamiLevyCustomerResponse,
   RamiLevyCvvSuccessData,
   RamiLevyDeliveryReservation,
@@ -60,7 +58,6 @@ import {
   RamiLevyTokenLoginResponse,
 } from './types';
 
-export const RAMI_LEVY_SITE_URL = 'https://www.rami-levy.co.il';
 export const RAMI_LEVY_API_URL = 'https://www-api.rami-levy.co.il/api';
 
 const MAX_ORDER_PAGES = 10;
@@ -142,6 +139,7 @@ export interface RamiLevySessionData {
 
 export interface RamiLevySessionOptions {
   fetch?: typeof fetch;
+  catalogRequestGapMs?: number;
 }
 
 function tokenExpiry(token: string): string | undefined {
@@ -170,6 +168,8 @@ export class RamiLevySession
     BarcodeLookupSupport
 {
   private readonly http: HttpTransport;
+  private readonly options: RamiLevySessionOptions;
+  private catalog: RamiLevyCatalog | undefined;
   private storeId: string | undefined;
   private address: RamiLevyAddress | undefined;
   private editOrderId: number | null = null;
@@ -179,6 +179,7 @@ export class RamiLevySession
     options: RamiLevySessionOptions = {},
   ) {
     this.http = new HttpTransport(new CookieJar(), options.fetch);
+    this.options = options;
     this.storeId = data.storeId;
   }
 
@@ -246,21 +247,7 @@ export class RamiLevySession
     limit: number = 20,
     page: number = 0,
   ): Promise<SearchResults> {
-    const storeId = await this.requireStoreId();
-    const response = await this.request<RamiLevyCatalogResponse>(
-      'POST',
-      `${RAMI_LEVY_SITE_URL}/api/catalog`,
-      { q: query, store: storeId, aggs: 0, size: limit, from: page * limit },
-    );
-    return {
-      results: response.data.map((product) =>
-        ramiLevyProductToProduct(product, storeId),
-      ),
-      totalResults: response.total,
-      currentPage: page,
-      totalPages: Math.ceil(response.total / limit),
-      pageSize: limit,
-    };
+    return (await this.storeCatalog()).searchProducts(query, limit, page);
   }
 
   async getProductByCode(productCode: string): Promise<Product | null> {
@@ -268,12 +255,10 @@ export class RamiLevySession
     return products.get(productCode) ?? null;
   }
 
-  getProductsByBarcodes(barcodes: string[]): Promise<Map<string, Product>> {
-    return findProductsByBarcodes(
-      (query, limit) => this.searchProducts(query, limit),
-      barcodes,
-      (barcode) => [barcode.replace(/^0+/, '')],
-    );
+  async getProductsByBarcodes(
+    barcodes: string[],
+  ): Promise<Map<string, Product>> {
+    return (await this.storeCatalog()).getProductsByBarcodes(barcodes);
   }
 
   async getProductsByCodes(
@@ -282,22 +267,19 @@ export class RamiLevySession
     if (productCodes.length === 0) {
       return new Map();
     }
+    return (await this.storeCatalog()).getProductsByCodes(productCodes);
+  }
+
+  private async storeCatalog(): Promise<RamiLevyCatalog> {
     const storeId = await this.requireStoreId();
-    const response = await this.request<RamiLevyCatalogResponse>(
-      'POST',
-      `${RAMI_LEVY_SITE_URL}/api/catalog`,
-      {
-        store: storeId,
-        items: productCodes.join(','),
-        size: productCodes.length,
-      },
-    );
-    return new Map(
-      response.data.map((product) => [
-        String(product.id),
-        ramiLevyProductToProduct(product, storeId),
-      ]),
-    );
+    if (this.catalog?.storeId !== storeId) {
+      this.catalog = new RamiLevyCatalog({
+        storeId,
+        fetch: this.options.fetch,
+        requestGapMs: this.options.catalogRequestGapMs,
+      });
+    }
+    return this.catalog;
   }
 
   async getOrders(): Promise<AccountOrders> {
