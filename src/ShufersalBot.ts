@@ -1160,6 +1160,9 @@ export class ShufersalSession
   ): Promise<OrderInfo> {
     await this.resolvePendingCartMerge(pendingCart);
 
+    console.info('createOrder: Opening the cart summary');
+    await this.openCartSummary();
+
     console.info('createOrder: Authenticating checkout');
     const checkoutConfig = await this.authenticateCheckout();
 
@@ -1525,6 +1528,18 @@ export class ShufersalSession
         `${toMerge ? 'Merging carts' : 'Discarding the pending cart'} changed the cart, not placing the order: ${changed.join(', ')}`,
       );
     }
+  }
+
+  private async openCartSummary(): Promise<void> {
+    await this.page.evaluate(async (url) => {
+      const response = await fetch(url, { credentials: 'include' });
+      if (!response.ok) {
+        throw new Error(
+          `Failed to open the cart summary: ${String(response.status)}`,
+        );
+      }
+      await response.text();
+    }, `${WEBAPP_URL}/cart/cartsummary`);
   }
 
   private async authenticateCheckout(): Promise<CheckoutConfig> {
