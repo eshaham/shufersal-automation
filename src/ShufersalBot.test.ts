@@ -1,4 +1,9 @@
-import { shufersalOrderEntryToItem, ShufersalSession } from './ShufersalBot';
+import {
+  CreditCardDeclinedError,
+  getOrderConfirmationPath,
+  shufersalOrderEntryToItem,
+  ShufersalSession,
+} from './ShufersalBot';
 import {
   CartMutationResult,
   ExistingCartItem,
@@ -526,5 +531,41 @@ describe('resolvePendingCartMerge', () => {
       message:
         'Merging carts changed the cart, not placing the order: P_1 1→3, P_9 0→1',
     });
+  });
+});
+
+describe('getOrderConfirmationPath', () => {
+  it('returns the redirect when the order was placed', () => {
+    expect(
+      getOrderConfirmationPath({ success: true, redirect: '/checkout/done' }),
+    ).toBe('/checkout/done');
+  });
+
+  it('throws CreditCardDeclinedError when Shufersal declines the saved card', () => {
+    const response = {
+      success: false,
+      otherCreditCardErrorVoucher: false,
+      directCreditCard3DSLink: undefined,
+      directCreditCardError: true,
+      otherCreditCard3DSLink: undefined,
+      directCreditCardErrorVoucher: false,
+      otherCreditCardError: false,
+    };
+
+    expect(() => getOrderConfirmationPath(response)).toThrow(
+      CreditCardDeclinedError,
+    );
+  });
+
+  it('throws CreditCardDeclinedError when Shufersal declines another card', () => {
+    expect(() =>
+      getOrderConfirmationPath({ success: false, otherCreditCardError: true }),
+    ).toThrow(CreditCardDeclinedError);
+  });
+
+  it('keeps the raw response for failures it does not recognize', () => {
+    expect(() => getOrderConfirmationPath({ success: false })).toThrow(
+      'Order placement failed: {"success":false}',
+    );
   });
 });

@@ -441,6 +441,8 @@ export interface ShufersalPlaceOrderResult {
   allocationTimeout?: boolean;
   otherCreditCard3DSLink?: string;
   directCreditCard3DSLink?: string;
+  directCreditCardError?: boolean;
+  otherCreditCardError?: boolean;
 }
 
 export interface ShufersalCheckoutError {

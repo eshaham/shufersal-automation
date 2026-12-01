@@ -94,6 +94,13 @@ export class InvalidCredentialsError extends Error {
   }
 }
 
+export class CreditCardDeclinedError extends Error {
+  constructor(message = 'Order placement failed: credit card was declined') {
+    super(message);
+    this.name = 'CreditCardDeclinedError';
+  }
+}
+
 type PendingCartChoice = 'fail' | 'merge' | 'discard';
 
 export class PendingCartMergeError extends Error {
@@ -383,7 +390,7 @@ function getConfirmationExcerpt(html: string): string {
   return JSON.stringify(text.slice(start, start + 300));
 }
 
-function getOrderConfirmationPath(
+export function getOrderConfirmationPath(
   response: ShufersalPlaceOrderResponse | undefined,
 ): string {
   if (!response) {
@@ -405,6 +412,9 @@ function getOrderConfirmationPath(
     throw new Error(
       'Order placement failed: credit card requires 3D Secure verification',
     );
+  }
+  if (response.directCreditCardError || response.otherCreditCardError) {
+    throw new CreditCardDeclinedError();
   }
   throw new Error(`Order placement failed: ${JSON.stringify(response)}`);
 }
