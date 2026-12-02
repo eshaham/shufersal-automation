@@ -12,6 +12,12 @@ describe('parsePackSize', () => {
     ['4 * 100 גרם', { amount: 400, unit: 'g' }],
     ['12 יחידות', { amount: 12, unit: 'unit' }],
     ['חלב 3% בקרטון 1 ליטר', { amount: 1000, unit: 'ml' }],
+    ['יוגורט עיזים 850 גר', { amount: 850, unit: 'g' }],
+    ["במבה 60 גר' אסם", { amount: 60, unit: 'g' }],
+    ['טונה 4*160גר', { amount: 640, unit: 'g' }],
+    ["חלב תנובה 3% שומן 1 ל' קרטון", { amount: 1000, unit: 'ml' }],
+    ['יוגורט ביו עיזים 3.7% 1ל', { amount: 1000, unit: 'ml' }],
+    ['מים מינרליים 1.5ל 6 יח', { amount: 1500, unit: 'ml' }],
   ])('reads %s', (description, expected) => {
     expect(parsePackSize(description)).toEqual(expected);
   });
@@ -20,6 +26,8 @@ describe('parsePackSize', () => {
     expect(parsePackSize('מחיר לפי משקל')).toBeUndefined();
     expect(parsePackSize('חלב 3%')).toBeUndefined();
     expect(parsePackSize('3 מלפפונים')).toBeUndefined();
+    expect(parsePackSize('2 לחמניות')).toBeUndefined();
+    expect(parsePackSize('5 גרעינים')).toBeUndefined();
     expect(parsePackSize(null)).toBeUndefined();
   });
 });
