@@ -12,6 +12,13 @@ const UNITS: Array<{ pattern: string; unit: PackUnit; multiplier: number }> = [
   },
 ];
 
+const MULTIPACK_WORDS: Array<{ pattern: RegExp; count: number }> = [
+  { pattern: /(?<![א-ת])שלישי(?:ה|יה|ית|יית)(?![א-ת])/, count: 3 },
+  { pattern: /(?<![א-ת])רביעי(?:ה|יה|ית|יית)(?![א-ת])/, count: 4 },
+  { pattern: /(?<![א-ת])שישי(?:ה|יה|ית|יית)(?![א-ת])/, count: 6 },
+  { pattern: /(?<![א-ת])שמיני(?:ה|יה|ית|יית)(?![א-ת])/, count: 8 },
+];
+
 const NUMBER = '(\\d+(?:\\.\\d+)?)';
 const WORD_END = '(?![א-ת])';
 
@@ -35,8 +42,18 @@ export function parsePackSize(
       description,
     );
     if (single) {
-      return { amount: Number(single[1]) * multiplier, unit };
+      return {
+        amount: Number(single[1]) * multiplier * multipackCount(description),
+        unit,
+      };
     }
   }
-  return undefined;
+  const count = multipackCount(description);
+  return count > 1 ? { amount: count, unit: 'unit' } : undefined;
+}
+
+function multipackCount(description: string): number {
+  return (
+    MULTIPACK_WORDS.find(({ pattern }) => pattern.test(description))?.count ?? 1
+  );
 }
