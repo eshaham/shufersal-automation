@@ -2,7 +2,7 @@ import type { PackSize, PackUnit } from './types';
 
 const UNITS: Array<{ pattern: string; unit: PackUnit; multiplier: number }> = [
   { pattern: 'ק["״]?ג', unit: 'g', multiplier: 1000 },
-  { pattern: "גרם|גר['׳]?", unit: 'g', multiplier: 1 },
+  { pattern: "גרם|גר['׳]?|ג['׳]?", unit: 'g', multiplier: 1 },
   { pattern: "ליטר|ל['׳]?", unit: 'ml', multiplier: 1000 },
   { pattern: 'מ["״]?ל', unit: 'ml', multiplier: 1 },
   {
