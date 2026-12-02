@@ -18,6 +18,13 @@ describe('parsePackSize', () => {
     ["חלב תנובה 3% שומן 1 ל' קרטון", { amount: 1000, unit: 'ml' }],
     ['יוגורט ביו עיזים 3.7% 1ל', { amount: 1000, unit: 'ml' }],
     ['מים מינרליים 1.5ל 6 יח', { amount: 1500, unit: 'ml' }],
+    ['יוגורט עיזים 750ג דלי', { amount: 750, unit: 'g' }],
+    ["קוטג' תנובה 5% שומן 250 ג' בד\"צ", { amount: 250, unit: 'g' }],
+    ['מארז מילקי שוקולד שמינייה', { amount: 8, unit: 'unit' }],
+    ['רביעיית טונה בשמן', { amount: 4, unit: 'unit' }],
+    ['שישיית מים מינרליים 1.5 ליטר', { amount: 9000, unit: 'ml' }],
+    ['שלישיית יוגורט 150 גרם', { amount: 450, unit: 'g' }],
+    ['מעדן 4*100 גרם רביעייה', { amount: 400, unit: 'g' }],
   ])('reads %s', (description, expected) => {
     expect(parsePackSize(description)).toEqual(expected);
   });
@@ -28,6 +35,9 @@ describe('parsePackSize', () => {
     expect(parsePackSize('3 מלפפונים')).toBeUndefined();
     expect(parsePackSize('2 לחמניות')).toBeUndefined();
     expect(parsePackSize('5 גרעינים')).toBeUndefined();
+    expect(parsePackSize('יין שמיניות לבן')).toBeUndefined();
+    expect(parsePackSize('פרחי שישי')).toBeUndefined();
+    expect(parsePackSize('3 גבינות')).toBeUndefined();
     expect(parsePackSize(null)).toBeUndefined();
   });
 });
