@@ -310,6 +310,14 @@ function stubCheckout(
   return getComposedCheckout;
 }
 
+function stubCartSummary(session: ShufersalSession) {
+  const openCartSummary = jest.fn().mockResolvedValue(undefined);
+  (
+    session as unknown as { openCartSummary: () => Promise<void> }
+  ).openCartSummary = openCartSummary;
+  return openCartSummary;
+}
+
 function removeOutOfStock(
   session: ShufersalSession,
   entries: ShufersalCheckoutEntry[],
@@ -328,6 +336,7 @@ describe('removeOutOfStockCheckoutEntries', () => {
     ]);
     const afterRemoval = composedCheckout([checkoutEntry('P_1', 0, false)]);
     stubCheckout(session, afterRemoval);
+    stubCartSummary(session);
 
     const checkout = await removeOutOfStock(session, [
       checkoutEntry('P_OOS', 79, true),
@@ -372,11 +381,34 @@ describe('removeOutOfStockCheckoutEntries', () => {
       cartResult([]),
     ]);
     stubCheckout(session, composedCheckout([checkoutEntry('P_OOS', 79, true)]));
+    stubCartSummary(session);
 
     await expect(
       removeOutOfStock(session, [checkoutEntry('P_OOS', 79, true)]),
     ).rejects.toThrow(
       'Checkout still has out-of-stock items after removing them: P_OOS',
+    );
+  });
+
+  it('reopens the cart summary before reading checkout again', async () => {
+    const { session, cartRequest } = createSession([
+      cartResult([cartItem('P_1', 0), cartItem('P_OOS', 41)]),
+      cartResult([cartItem('P_1', 0)]),
+    ]);
+    const getComposedCheckout = stubCheckout(
+      session,
+      composedCheckout([checkoutEntry('P_1', 0, false)]),
+    );
+    const openCartSummary = stubCartSummary(session);
+
+    await removeOutOfStock(session, [checkoutEntry('P_OOS', 79, true)]);
+
+    expect(openCartSummary).toHaveBeenCalledTimes(1);
+    expect(openCartSummary.mock.invocationCallOrder[0]).toBeGreaterThan(
+      cartRequest.mock.invocationCallOrder[1],
+    );
+    expect(openCartSummary.mock.invocationCallOrder[0]).toBeLessThan(
+      getComposedCheckout.mock.invocationCallOrder[0],
     );
   });
 });
