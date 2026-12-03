@@ -1635,6 +1635,7 @@ export class ShufersalSession
     }
 
     await this.removeItemsFromCart(entriesToRemove);
+    await this.openCartSummary();
 
     const checkout = await this.getComposedCheckout();
     const stillMissing = checkout.directCart.entries.filter(
