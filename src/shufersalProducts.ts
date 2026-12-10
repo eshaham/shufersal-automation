@@ -26,6 +26,12 @@ function stripCategoryCodePrefix(
   };
 }
 
+function toSellingMethod(code: string | undefined): SellingMethod {
+  return code === ShufersalSellingMethod.Weight
+    ? SellingMethod.Weight
+    : SellingMethod.Unit;
+}
+
 function extractImageUrl(images?: ShufersalProductImage[]): string | undefined {
   if (!images || images.length === 0) {
     return undefined;
@@ -41,10 +47,7 @@ function extractImageUrl(images?: ShufersalProductImage[]): string | undefined {
 function shufersalProductSearchResultToProduct(
   result: ShufersalProductSearchResult,
 ): Product {
-  const sellingMethod =
-    result.sellingMethod?.code === ShufersalSellingMethod.Unit
-      ? SellingMethod.Unit
-      : SellingMethod.Weight;
+  const sellingMethod = toSellingMethod(result.sellingMethod?.code);
 
   const mainCategory = stripCategoryCodePrefix(result.commercialCategoryGroup);
   const subCategory = stripCategoryCodePrefix(
@@ -99,10 +102,7 @@ export function shufersalProductToProduct(product: ShufersalProduct): Product {
     brand: product.brand,
     mainCategory: stripCategoryCodePrefix(product.commercialCategoryGroup),
     subCategory: stripCategoryCodePrefix(product.commercialCategorySubGroup),
-    sellingMethod:
-      product.sellingMethod.code === ShufersalSellingMethod.Unit
-        ? SellingMethod.Unit
-        : SellingMethod.Weight,
+    sellingMethod: toSellingMethod(product.sellingMethod.code),
     imageUrl: extractImageUrl(product.images),
     inStock: product.stock.stockLevelStatus.code === 'inStock',
     purchasable: product.showOnSite || product.showOnMobile,
