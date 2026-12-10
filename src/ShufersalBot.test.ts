@@ -1,6 +1,7 @@
 import {
   CreditCardDeclinedError,
   getOrderConfirmationPath,
+  isCheckoutEntryOutOfStock,
   shufersalOrderEntryToItem,
   ShufersalSession,
 } from './ShufersalBot';
@@ -410,6 +411,33 @@ describe('removeOutOfStockCheckoutEntries', () => {
     expect(openCartSummary.mock.invocationCallOrder[0]).toBeLessThan(
       getComposedCheckout.mock.invocationCallOrder[0],
     );
+  });
+});
+
+describe('isCheckoutEntryOutOfStock', () => {
+  it('flags a product whose stock status is out of stock', () => {
+    expect(isCheckoutEntryOutOfStock(checkoutEntry('P_OOS', 4, true))).toBe(
+      true,
+    );
+  });
+
+  it('flags a line Shufersal marks out of stock', () => {
+    const entry = checkoutEntry('P_1', 4, false);
+    entry.outOfStock = true;
+    expect(isCheckoutEntryOutOfStock(entry)).toBe(true);
+  });
+
+  it('keeps an in-stock product', () => {
+    expect(isCheckoutEntryOutOfStock(checkoutEntry('P_1', 4, false))).toBe(
+      false,
+    );
+  });
+
+  it('ignores the delivery fee line even when its stock status is out of stock', () => {
+    const deliveryFee = checkoutEntry('P_1159', 31, true);
+    deliveryFee.outOfStock = false;
+    deliveryFee.product.deliveryItem = true;
+    expect(isCheckoutEntryOutOfStock(deliveryFee)).toBe(false);
   });
 });
 
