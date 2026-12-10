@@ -443,7 +443,12 @@ export interface CartEntryOptions {
 
 export type CartEntryToRemove = Required<CartItemToRemove>;
 
-function isCheckoutEntryOutOfStock(entry: ShufersalCheckoutEntry): boolean {
+export function isCheckoutEntryOutOfStock(
+  entry: ShufersalCheckoutEntry,
+): boolean {
+  if (entry.product.deliveryItem) {
+    return false;
+  }
   return (
     entry.outOfStock === true ||
     entry.product.stock.stockLevelStatus.code === 'outOfStock'
