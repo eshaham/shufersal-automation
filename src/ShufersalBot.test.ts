@@ -639,6 +639,8 @@ const CHECKOUT_AUTH_FORM = {
 function checkoutLanding(url: string) {
   return {
     url,
+    signedIn: true,
+    orderInUpdateMode: '05948821',
     csrfToken: 'checkout-token',
     threeDSecureEnabled: 'false',
     threeDSecureTestMode: 'false',
@@ -646,20 +648,58 @@ function checkoutLanding(url: string) {
   };
 }
 
-function sessionWithCheckoutPages(landingUrls: string[]) {
+type FakeResponse = {
+  status: number;
+  url: string;
+  location?: string;
+  resourceType?: string;
+};
+
+function fakeResponse({
+  status,
+  url,
+  location,
+  resourceType = 'fetch',
+}: FakeResponse) {
+  return {
+    status: () => status,
+    url: () => url,
+    headers: () => (location ? { location } : {}),
+    request: () => ({ resourceType: () => resourceType }),
+  };
+}
+
+function sessionWithCheckoutPages(
+  landingUrls: string[],
+  submitResponses: FakeResponse[][] = [],
+) {
   const session = new ShufersalSession(jest.fn(), {
     username: 'user',
     password: 'password',
   });
+  const listeners = new Set<(response: unknown) => void>();
+  const on = jest.fn((_event: string, listener: (r: unknown) => void) => {
+    listeners.add(listener);
+  });
+  const off = jest.fn((_event: string, listener: (r: unknown) => void) => {
+    listeners.delete(listener);
+  });
   const evaluate = jest.fn();
-  for (const url of landingUrls) {
+  landingUrls.forEach((url, attempt) => {
     evaluate
       .mockResolvedValueOnce(CHECKOUT_AUTH_FORM)
       .mockResolvedValueOnce({ success: true })
-      .mockResolvedValueOnce(checkoutLanding(url));
-  }
+      .mockImplementationOnce(() => {
+        for (const response of submitResponses[attempt] ?? []) {
+          listeners.forEach((listener) => {
+            listener(fakeResponse(response));
+          });
+        }
+        return Promise.resolve(checkoutLanding(url));
+      });
+  });
   (session as unknown as { browser: unknown }).browser = {
-    page: { evaluate },
+    page: { evaluate, on, off },
     context: {},
   };
   const openCartSummary = stubCartSummary(session);
@@ -669,7 +709,7 @@ function sessionWithCheckoutPages(landingUrls: string[]) {
         authenticateCheckoutWithRetry: () => Promise<unknown>;
       }
     ).authenticateCheckoutWithRetry();
-  return { authenticate, evaluate, openCartSummary };
+  return { authenticate, evaluate, openCartSummary, listeners };
 }
 
 describe('authenticateCheckoutWithRetry', () => {
@@ -679,6 +719,7 @@ describe('authenticateCheckoutWithRetry', () => {
 
   beforeEach(() => {
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    jest.spyOn(console, 'info').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
@@ -703,6 +744,40 @@ describe('authenticateCheckoutWithRetry', () => {
     expect(openCartSummary.mock.invocationCallOrder[0]).toBeLessThan(
       evaluate.mock.invocationCallOrder[3],
     );
+  });
+
+  it('logs each response of the checkout submit when it lands on the home page', async () => {
+    const warn = jest.mocked(console.warn);
+    const { authenticate, listeners } = sessionWithCheckoutPages(
+      [HOME_URL, CHECKOUT_URL],
+      [
+        [
+          {
+            status: 302,
+            url: 'https://www.shufersal.co.il/online/he/checkout/j_spring_security_check',
+            location: 'https://www.shufersal.co.il/online/he/checkout?x=1',
+          },
+          {
+            status: 200,
+            url: 'https://www.shufersal.co.il/online/he/cart/load',
+            resourceType: 'xhr',
+          },
+          {
+            status: 302,
+            url: 'https://www.shufersal.co.il/online/he/checkout',
+            location: '/online/he/A',
+          },
+          { status: 200, url: HOME_URL },
+        ],
+      ],
+    );
+
+    await authenticate();
+
+    expect(warn).toHaveBeenCalledWith(
+      'createOrder: checkout submit responses: 302 /online/he/checkout/j_spring_security_check -> /online/he/checkout, 302 /online/he/checkout -> /online/he/A, 200 /online/he/A; landed on /online/he/A, signed in: true, order in update mode: 05948821',
+    );
+    expect(listeners.size).toBe(0);
   });
 
   it('gives up when checkout lands on the home page twice', async () => {

@@ -45,6 +45,7 @@ import puppeteer, {
   Browser,
   BrowserContext,
   CookieData,
+  HTTPResponse,
   Page,
 } from 'puppeteer-core';
 
@@ -385,6 +386,12 @@ function unavailableCartModification(
     quantity: 0,
     rawData: {},
   };
+}
+
+function responsePath(url: string): string {
+  return URL.canParse(url, BASE_URL)
+    ? new URL(url, BASE_URL).pathname
+    : url.split('?')[0];
 }
 
 function getConfirmationExcerpt(html: string): string {
@@ -1445,7 +1452,7 @@ export class ShufersalSession
   }
 
   private async openCartSummary(): Promise<void> {
-    await this.page.evaluate(async (url) => {
+    const summary = await this.page.evaluate(async (url) => {
       const response = await fetch(url, { credentials: 'include' });
       if (!response.ok) {
         throw new Error(
@@ -1453,7 +1460,29 @@ export class ShufersalSession
         );
       }
       await response.text();
+      return { url: response.url, redirected: response.redirected };
     }, `${WEBAPP_URL}/cart/cartsummary`);
+    if (summary.redirected) {
+      console.warn(
+        `createOrder: the cart summary redirected to ${responsePath(summary.url)}`,
+      );
+    }
+  }
+
+  private recordFetchResponses(): { hops: string[]; stop: () => void } {
+    const hops: string[] = [];
+    const page = this.page;
+    const onResponse = (response: HTTPResponse) => {
+      if (response.request().resourceType() !== 'fetch') {
+        return;
+      }
+      const location = response.headers()['location'];
+      hops.push(
+        `${String(response.status())} ${responsePath(response.url())}${location ? ` -> ${responsePath(location)}` : ''}`,
+      );
+    };
+    page.on('response', onResponse);
+    return { hops, stop: () => page.off('response', onResponse) };
   }
 
   private async authenticateCheckoutWithRetry(): Promise<CheckoutConfig> {
@@ -1539,43 +1568,56 @@ export class ShufersalSession
       );
     }
 
-    const checkoutPage = await this.page.evaluate(
-      async (url, fields) => {
-        const response = await fetch(url, {
-          method: 'POST',
-          credentials: 'include',
-          headers: { 'content-type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(fields).toString(),
-        });
-        const html = await response.text();
-        const csrfToken = html.match(
-          /CSRFToken\s*[:=]\s*["']([^"']+)["']/,
-        )?.[1];
-        if (csrfToken && window.ACC?.config) {
-          window.ACC.config.CSRFToken = csrfToken;
-        }
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        return {
-          url: response.url,
-          csrfToken,
-          threeDSecureEnabled: html.match(
-            /miglog\.threeDSecure\.enabled\s*=\s*(true|false)/,
-          )?.[1],
-          threeDSecureTestMode: html.match(
-            /miglog\.threeDSecure\.isTestMode\s*=\s*(true|false)/,
-          )?.[1],
-          paymeScriptUrls: Array.from(doc.querySelectorAll('script[src]'))
-            .map((script) => script.getAttribute('src') ?? '')
-            .filter((src) => src.includes('paymeservice.com')),
-        };
-      },
-      `${BASE_URL}${authForm.submitPath}`,
-      fields,
-    );
+    const submitResponses = this.recordFetchResponses();
+    const checkoutPage = await this.page
+      .evaluate(
+        async (url, fields) => {
+          const response = await fetch(url, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'content-type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(fields).toString(),
+          });
+          const html = await response.text();
+          const csrfToken = html.match(
+            /CSRFToken\s*[:=]\s*["']([^"']+)["']/,
+          )?.[1];
+          if (csrfToken && window.ACC?.config) {
+            window.ACC.config.CSRFToken = csrfToken;
+          }
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          return {
+            url: response.url,
+            signedIn: doc.querySelector('.title-notAnonymous') !== null,
+            orderInUpdateMode:
+              /עדכון הזמנה מס׳ (\d+)/.exec(doc.body.textContent)?.[1] ?? null,
+            csrfToken,
+            threeDSecureEnabled: html.match(
+              /miglog\.threeDSecure\.enabled\s*=\s*(true|false)/,
+            )?.[1],
+            threeDSecureTestMode: html.match(
+              /miglog\.threeDSecure\.isTestMode\s*=\s*(true|false)/,
+            )?.[1],
+            paymeScriptUrls: Array.from(doc.querySelectorAll('script[src]'))
+              .map((script) => script.getAttribute('src') ?? '')
+              .filter((src) => src.includes('paymeservice.com')),
+          };
+        },
+        `${BASE_URL}${authForm.submitPath}`,
+        fields,
+      )
+      .finally(() => {
+        submitResponses.stop();
+      });
 
+    const submitChain = submitResponses.hops.join(', ') || 'no responses seen';
     if (!checkoutPage.url.includes('/miglog-checkout')) {
+      console.warn(
+        `createOrder: checkout submit responses: ${submitChain}; landed on ${responsePath(checkoutPage.url)}, signed in: ${String(checkoutPage.signedIn)}, order in update mode: ${checkoutPage.orderInUpdateMode ?? 'none'}`,
+      );
       throw new UnexpectedCheckoutPageError(checkoutPage.url);
     }
+    console.info(`createOrder: checkout submit responses: ${submitChain}`);
     if (!checkoutPage.csrfToken) {
       throw new Error('Checkout page did not include a CSRF token');
     }
