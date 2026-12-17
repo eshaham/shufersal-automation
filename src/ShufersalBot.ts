@@ -124,6 +124,13 @@ export class SessionExpiredError extends Error {
   }
 }
 
+class UnexpectedCheckoutPageError extends Error {
+  constructor(url: string) {
+    super(`Checkout authentication ended on unexpected page: ${url}`);
+    this.name = 'UnexpectedCheckoutPageError';
+  }
+}
+
 export class LoginTimeoutError extends Error {
   constructor(message = 'Login timeout') {
     super(message);
@@ -1071,7 +1078,7 @@ export class ShufersalSession
     await this.openCartSummary();
 
     console.info('createOrder: Authenticating checkout');
-    const checkoutConfig = await this.authenticateCheckout();
+    const checkoutConfig = await this.authenticateCheckoutWithRetry();
 
     let checkout = await this.getComposedCheckout();
     const timeSlotStartTime =
@@ -1449,6 +1456,21 @@ export class ShufersalSession
     }, `${WEBAPP_URL}/cart/cartsummary`);
   }
 
+  private async authenticateCheckoutWithRetry(): Promise<CheckoutConfig> {
+    try {
+      return await this.authenticateCheckout();
+    } catch (error) {
+      if (!(error instanceof UnexpectedCheckoutPageError)) {
+        throw error;
+      }
+      console.warn(
+        `createOrder: ${error.message}; reopening the cart summary and authenticating checkout again`,
+      );
+      await this.openCartSummary();
+      return this.authenticateCheckout();
+    }
+  }
+
   private async authenticateCheckout(): Promise<CheckoutConfig> {
     const authForm = await this.page.evaluate(async (url) => {
       const response = await fetch(url, { credentials: 'include' });
@@ -1552,9 +1574,7 @@ export class ShufersalSession
     );
 
     if (!checkoutPage.url.includes('/miglog-checkout')) {
-      throw new Error(
-        `Checkout authentication ended on unexpected page: ${checkoutPage.url}`,
-      );
+      throw new UnexpectedCheckoutPageError(checkoutPage.url);
     }
     if (!checkoutPage.csrfToken) {
       throw new Error('Checkout page did not include a CSRF token');

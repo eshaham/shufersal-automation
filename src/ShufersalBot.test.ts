@@ -629,3 +629,103 @@ describe('getOrderConfirmationPath', () => {
     );
   });
 });
+
+const CHECKOUT_AUTH_FORM = {
+  fields: { CSRFToken: 'token' },
+  verifyPath: '/online/he/checkout/password/verify',
+  submitPath: '/online/he/miglog-checkout/start',
+};
+
+function checkoutLanding(url: string) {
+  return {
+    url,
+    csrfToken: 'checkout-token',
+    threeDSecureEnabled: 'false',
+    threeDSecureTestMode: 'false',
+    paymeScriptUrls: [],
+  };
+}
+
+function sessionWithCheckoutPages(landingUrls: string[]) {
+  const session = new ShufersalSession(jest.fn(), {
+    username: 'user',
+    password: 'password',
+  });
+  const evaluate = jest.fn();
+  for (const url of landingUrls) {
+    evaluate
+      .mockResolvedValueOnce(CHECKOUT_AUTH_FORM)
+      .mockResolvedValueOnce({ success: true })
+      .mockResolvedValueOnce(checkoutLanding(url));
+  }
+  (session as unknown as { browser: unknown }).browser = {
+    page: { evaluate },
+    context: {},
+  };
+  const openCartSummary = stubCartSummary(session);
+  const authenticate = () =>
+    (
+      session as unknown as {
+        authenticateCheckoutWithRetry: () => Promise<unknown>;
+      }
+    ).authenticateCheckoutWithRetry();
+  return { authenticate, evaluate, openCartSummary };
+}
+
+describe('authenticateCheckoutWithRetry', () => {
+  const HOME_URL = 'https://www.shufersal.co.il/online/he/A';
+  const CHECKOUT_URL =
+    'https://www.shufersal.co.il/online/he/miglog-checkout/start';
+
+  beforeEach(() => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('reopens the cart summary and authenticates again when checkout lands on the home page', async () => {
+    const { authenticate, evaluate, openCartSummary } =
+      sessionWithCheckoutPages([HOME_URL, CHECKOUT_URL]);
+
+    await expect(authenticate()).resolves.toEqual({
+      threeDSecureEnabled: false,
+      threeDSecureTestMode: false,
+      paymeScriptUrls: [],
+    });
+
+    expect(evaluate).toHaveBeenCalledTimes(6);
+    expect(openCartSummary).toHaveBeenCalledTimes(1);
+    expect(openCartSummary.mock.invocationCallOrder[0]).toBeGreaterThan(
+      evaluate.mock.invocationCallOrder[2],
+    );
+    expect(openCartSummary.mock.invocationCallOrder[0]).toBeLessThan(
+      evaluate.mock.invocationCallOrder[3],
+    );
+  });
+
+  it('gives up when checkout lands on the home page twice', async () => {
+    const { authenticate, evaluate } = sessionWithCheckoutPages([
+      HOME_URL,
+      HOME_URL,
+    ]);
+
+    await expect(authenticate()).rejects.toThrow(
+      `Checkout authentication ended on unexpected page: ${HOME_URL}`,
+    );
+    expect(evaluate).toHaveBeenCalledTimes(6);
+  });
+
+  it('does not retry when checkout authentication fails for another reason', async () => {
+    const { authenticate, evaluate, openCartSummary } =
+      sessionWithCheckoutPages([]);
+    evaluate.mockResolvedValueOnce(null);
+
+    await expect(authenticate()).rejects.toThrow(
+      'Checkout password form not found',
+    );
+    expect(evaluate).toHaveBeenCalledTimes(1);
+    expect(openCartSummary).not.toHaveBeenCalled();
+  });
+});
