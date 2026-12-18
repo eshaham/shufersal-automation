@@ -629,3 +629,178 @@ describe('getOrderConfirmationPath', () => {
     );
   });
 });
+
+const CHECKOUT_AUTH_FORM = {
+  fields: { CSRFToken: 'token' },
+  verifyPath: '/online/he/checkout/password/verify',
+  submitPath: '/online/he/miglog-checkout/start',
+};
+
+function checkoutLanding(url: string) {
+  return {
+    url,
+    signedIn: true,
+    orderInUpdateMode: '05948821',
+    csrfToken: 'checkout-token',
+    threeDSecureEnabled: 'false',
+    threeDSecureTestMode: 'false',
+    paymeScriptUrls: [],
+  };
+}
+
+type FakeResponse = {
+  status: number;
+  url: string;
+  location?: string;
+  resourceType?: string;
+};
+
+function fakeResponse({
+  status,
+  url,
+  location,
+  resourceType = 'fetch',
+}: FakeResponse) {
+  return {
+    status: () => status,
+    url: () => url,
+    headers: () => (location ? { location } : {}),
+    request: () => ({ resourceType: () => resourceType }),
+  };
+}
+
+function sessionWithCheckoutPages(
+  landingUrls: string[],
+  submitResponses: FakeResponse[][] = [],
+) {
+  const session = new ShufersalSession(jest.fn(), {
+    username: 'user',
+    password: 'password',
+  });
+  const listeners = new Set<(response: unknown) => void>();
+  const on = jest.fn((_event: string, listener: (r: unknown) => void) => {
+    listeners.add(listener);
+  });
+  const off = jest.fn((_event: string, listener: (r: unknown) => void) => {
+    listeners.delete(listener);
+  });
+  const evaluate = jest.fn();
+  landingUrls.forEach((url, attempt) => {
+    evaluate
+      .mockResolvedValueOnce(CHECKOUT_AUTH_FORM)
+      .mockResolvedValueOnce({ success: true })
+      .mockImplementationOnce(() => {
+        for (const response of submitResponses[attempt] ?? []) {
+          listeners.forEach((listener) => {
+            listener(fakeResponse(response));
+          });
+        }
+        return Promise.resolve(checkoutLanding(url));
+      });
+  });
+  (session as unknown as { browser: unknown }).browser = {
+    page: { evaluate, on, off },
+    context: {},
+  };
+  const openCartSummary = stubCartSummary(session);
+  const authenticate = () =>
+    (
+      session as unknown as {
+        authenticateCheckoutWithRetry: () => Promise<unknown>;
+      }
+    ).authenticateCheckoutWithRetry();
+  return { authenticate, evaluate, openCartSummary, listeners };
+}
+
+describe('authenticateCheckoutWithRetry', () => {
+  const HOME_URL = 'https://www.shufersal.co.il/online/he/A';
+  const CHECKOUT_URL =
+    'https://www.shufersal.co.il/online/he/miglog-checkout/start';
+
+  beforeEach(() => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    jest.spyOn(console, 'info').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('reopens the cart summary and authenticates again when checkout lands on the home page', async () => {
+    const { authenticate, evaluate, openCartSummary } =
+      sessionWithCheckoutPages([HOME_URL, CHECKOUT_URL]);
+
+    await expect(authenticate()).resolves.toEqual({
+      threeDSecureEnabled: false,
+      threeDSecureTestMode: false,
+      paymeScriptUrls: [],
+    });
+
+    expect(evaluate).toHaveBeenCalledTimes(6);
+    expect(openCartSummary).toHaveBeenCalledTimes(1);
+    expect(openCartSummary.mock.invocationCallOrder[0]).toBeGreaterThan(
+      evaluate.mock.invocationCallOrder[2],
+    );
+    expect(openCartSummary.mock.invocationCallOrder[0]).toBeLessThan(
+      evaluate.mock.invocationCallOrder[3],
+    );
+  });
+
+  it('logs each response of the checkout submit when it lands on the home page', async () => {
+    const warn = jest.mocked(console.warn);
+    const { authenticate, listeners } = sessionWithCheckoutPages(
+      [HOME_URL, CHECKOUT_URL],
+      [
+        [
+          {
+            status: 302,
+            url: 'https://www.shufersal.co.il/online/he/checkout/j_spring_security_check',
+            location: 'https://www.shufersal.co.il/online/he/checkout?x=1',
+          },
+          {
+            status: 200,
+            url: 'https://www.shufersal.co.il/online/he/cart/load',
+            resourceType: 'xhr',
+          },
+          {
+            status: 302,
+            url: 'https://www.shufersal.co.il/online/he/checkout',
+            location: '/online/he/A',
+          },
+          { status: 200, url: HOME_URL },
+        ],
+      ],
+    );
+
+    await authenticate();
+
+    expect(warn).toHaveBeenCalledWith(
+      'createOrder: checkout submit responses: 302 /online/he/checkout/j_spring_security_check -> /online/he/checkout, 302 /online/he/checkout -> /online/he/A, 200 /online/he/A; landed on /online/he/A, signed in: true, order in update mode: 05948821',
+    );
+    expect(listeners.size).toBe(0);
+  });
+
+  it('gives up when checkout lands on the home page twice', async () => {
+    const { authenticate, evaluate } = sessionWithCheckoutPages([
+      HOME_URL,
+      HOME_URL,
+    ]);
+
+    await expect(authenticate()).rejects.toThrow(
+      `Checkout authentication ended on unexpected page: ${HOME_URL}`,
+    );
+    expect(evaluate).toHaveBeenCalledTimes(6);
+  });
+
+  it('does not retry when checkout authentication fails for another reason', async () => {
+    const { authenticate, evaluate, openCartSummary } =
+      sessionWithCheckoutPages([]);
+    evaluate.mockResolvedValueOnce(null);
+
+    await expect(authenticate()).rejects.toThrow(
+      'Checkout password form not found',
+    );
+    expect(evaluate).toHaveBeenCalledTimes(1);
+    expect(openCartSummary).not.toHaveBeenCalled();
+  });
+});
