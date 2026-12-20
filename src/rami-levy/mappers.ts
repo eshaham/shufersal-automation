@@ -133,6 +133,7 @@ export function stripToTimeSlot(strip: RamiLevyStrip): DeliveryTimeSlot {
     dateTime: israelTimeToIso(`${strip.date} ${strip.fromHour}`),
     cutoffDateTime: israelTimeToIso(`${strip.date} ${strip.orderUntilHour}`),
     deliveryFee: strip.deliveryCost,
+    available: strip.active,
     rawData: strip,
   };
 }

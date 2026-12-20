@@ -162,6 +162,7 @@ export interface DeliveryTimeSlot {
   dateTime: string;
   cutoffDateTime?: string;
   deliveryFee?: number;
+  available?: boolean;
   rawData: unknown;
 }
 
