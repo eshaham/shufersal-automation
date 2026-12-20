@@ -20,7 +20,7 @@ const MULTIPACK_WORDS: Array<{ pattern: RegExp; count: number }> = [
 ];
 
 const NUMBER = '(\\d+(?:\\.\\d+)?)';
-const WORD_END = '(?![א-ת])';
+const WORD_END = "(?![א-ת])(?!['׳]?\\s*חלבון)";
 
 export function parsePackSize(
   description: string | null | undefined,

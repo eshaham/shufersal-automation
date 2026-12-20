@@ -25,6 +25,8 @@ describe('parsePackSize', () => {
     ['שישיית מים מינרליים 1.5 ליטר', { amount: 9000, unit: 'ml' }],
     ['שלישיית יוגורט 150 גרם', { amount: 450, unit: 'g' }],
     ['מעדן 4*100 גרם רביעייה', { amount: 400, unit: 'g' }],
+    ['דנונה פרו 20ג חלבון קינמון 200 גרם', { amount: 200, unit: 'g' }],
+    ['משקה 25 גר\' חלבון 350 מ"ל', { amount: 350, unit: 'ml' }],
   ])('reads %s', (description, expected) => {
     expect(parsePackSize(description)).toEqual(expected);
   });
@@ -38,6 +40,8 @@ describe('parsePackSize', () => {
     expect(parsePackSize('יין שמיניות לבן')).toBeUndefined();
     expect(parsePackSize('פרחי שישי')).toBeUndefined();
     expect(parsePackSize('3 גבינות')).toBeUndefined();
+    expect(parsePackSize('דנונה פרו 20ג חלבון קינמון')).toBeUndefined();
+    expect(parsePackSize('יוגורט 15 גרם חלבון')).toBeUndefined();
     expect(parsePackSize(null)).toBeUndefined();
   });
 });
