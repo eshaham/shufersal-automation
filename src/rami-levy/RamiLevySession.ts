@@ -403,10 +403,7 @@ export class RamiLevySession
         showStreet: true,
       },
     );
-    return Object.values(response.data)
-      .flat()
-      .filter((strip) => strip.active)
-      .map(stripToTimeSlot);
+    return Object.values(response.data).flat().map(stripToTimeSlot);
   }
 
   async getSelectedTimeSlot(): Promise<DeliveryTimeSlot | null> {

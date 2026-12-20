@@ -295,7 +295,7 @@ describe('RamiLevySession', () => {
     });
   });
 
-  it('lists active delivery strips as time slots', async () => {
+  it('lists every delivery strip as a time slot, marking full ones unavailable', async () => {
     const { session, sent } = createSession({
       'clubs/customer/77577': customerRoute,
       'POST https://www-api.rami-levy.co.il/api/v2/site/supply/get-supply-date':
@@ -308,13 +308,17 @@ describe('RamiLevySession', () => {
       city_id: 93,
       street_id: 115722,
     });
-    expect(slots.length).toBeGreaterThan(0);
-    expect(slots[0]).toMatchObject({
-      code: '2026-11-22|197',
-      dateTime: '2026-11-22T10:00:00.000Z',
-      cutoffDateTime: '2026-11-22T06:00:00.000Z',
-      deliveryFee: 35.9,
-    });
+    expect(slots.slice(0, 3)).toMatchObject([
+      { code: '2026-11-20|690', available: false },
+      {
+        code: '2026-11-22|197',
+        dateTime: '2026-11-22T10:00:00.000Z',
+        cutoffDateTime: '2026-11-22T06:00:00.000Z',
+        deliveryFee: 35.9,
+        available: true,
+      },
+      { code: '2026-11-22|196', available: false },
+    ]);
   });
 
   it('reads the reserved slot and reserves a new one', async () => {
