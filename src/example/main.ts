@@ -1,4 +1,4 @@
-import { ShufersalBot, type OrderInfo } from '~/index';
+import { GroceryBot, type OrderInfo } from '~/index';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -14,7 +14,7 @@ if (!EXECUTABLE_PATH) {
   throw new Error('CHROME_PATH must be set');
 }
 
-async function automate(bot: ShufersalBot, username: string, password: string) {
+async function automate(bot: GroceryBot, username: string, password: string) {
   const session = await bot.createSession(username, password);
 
   const searchResults = await session.searchProducts('milk', 5);
@@ -82,7 +82,7 @@ async function automate(bot: ShufersalBot, username: string, password: string) {
 }
 
 (async () => {
-  const bot = new ShufersalBot({
+  const bot = new GroceryBot({
     executablePath: EXECUTABLE_PATH,
     headless: false,
   });

@@ -1,7 +1,7 @@
 {
-  "name": "shufersal-automation",
+  "name": "israeli-grocery-automation",
   "version": "1.0.0",
-  "description": "A module to automate shufersal shopping",
+  "description": "A module to automate online grocery shopping at Israeli supermarkets",
   "main": "dist/index.js",
   "scripts": {
     "dev": "cd src/example && npx tsx --inspect-brk main.ts",
@@ -17,17 +17,21 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eshaham/shufersal-automation.git"
+    "url": "git+https://github.com/eshaham/israeli-grocery-automation.git"
   },
   "keywords": [
-    "shufersal"
+    "grocery",
+    "israel",
+    "rami-levy",
+    "shufersal",
+    "supermarket"
   ],
   "author": "Elad Shaham (elad.shaham.net)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/eshaham/shufersal-automation/issues"
+    "url": "https://github.com/eshaham/israeli-grocery-automation/issues"
   },
-  "homepage": "https://github.com/eshaham/shufersal-automation#readme",
+  "homepage": "https://github.com/eshaham/israeli-grocery-automation#readme",
   "devDependencies": {
     "@eslint/js": "^9.20.0",
     "@ianvs/prettier-plugin-sort-imports": "^4.4.1",

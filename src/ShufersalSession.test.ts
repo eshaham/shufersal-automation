@@ -4,7 +4,7 @@ import {
   isCheckoutEntryOutOfStock,
   shufersalOrderEntryToItem,
   ShufersalSession,
-} from './ShufersalBot';
+} from './ShufersalSession';
 import {
   CartMutationResult,
   ExistingCartItem,
