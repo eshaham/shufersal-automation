@@ -11,18 +11,23 @@ _Looking for a ready-to-use solution? Try [Salchik.co.il](https://salchik.co.il)
 
 </div>
 
-# shufersal-automation
+# israeli-grocery-automation
 
-A TypeScript library for automating Shufersal online shopping using Puppeteer.
+A TypeScript library for automating online grocery shopping at Israeli
+supermarkets: Shufersal, and Rami Levy (experimental). It was previously called
+`shufersal-automation`.
 
 ## Overview
 
-`shufersal-automation` provides a programmatic interface to interact with
-Shufersal's online shopping platform. It handles authentication, product search,
-cart management, order placement, and order history retrieval. With
-`transport: 'http'` it works over plain HTTP, opening a headless browser only to
-log in, to place an order, or as a fallback if plain HTTP is blocked. See
-[docs/http-transport.md](docs/http-transport.md).
+`israeli-grocery-automation` gives each supermarket's online store the same
+`GrocerySession` interface. It handles authentication, product search, cart
+management, order placement, and order history retrieval.
+
+Shufersal sessions start from `GroceryBot`. With `transport: 'http'` they work
+over plain HTTP, opening a headless browser only to log in, to place an order, or
+as a fallback if plain HTTP is blocked. See
+[docs/http-transport.md](docs/http-transport.md). Rami Levy sessions start from
+[`RamiLevySession`](#ramilevysession-experimental).
 
 ## Features
 
@@ -42,7 +47,7 @@ log in, to place an order, or as a fallback if plain HTTP is blocked. See
 ## Installation
 
 ```bash
-npm install shufersal-automation
+npm install israeli-grocery-automation
 ```
 
 ## Requirements
@@ -55,9 +60,9 @@ npm install shufersal-automation
 ### Basic Example
 
 ```typescript
-import { ShufersalBot } from 'shufersal-automation';
+import { GroceryBot } from 'israeli-grocery-automation';
 
-const bot = new ShufersalBot({
+const bot = new GroceryBot({
   executablePath: '/path/to/chrome',
   headless: true,
   takeScreenshotOnErrors: true,
@@ -130,8 +135,8 @@ You can provide your own Puppeteer browser instance, useful for sharing a
 browser across multiple sessions or integrating with services like Browserless:
 
 ```typescript
+import { GroceryBot } from 'israeli-grocery-automation';
 import puppeteer from 'puppeteer';
-import { ShufersalBot } from 'shufersal-automation';
 
 // Create or connect to a browser
 const browser = await puppeteer.launch({
@@ -143,8 +148,8 @@ const browser = await puppeteer.launch({
 //   browserWSEndpoint: 'wss://chrome.browserless.io?token=YOUR_TOKEN'
 // });
 
-// Pass the browser to ShufersalBot
-const bot = new ShufersalBot({
+// Pass the browser to GroceryBot
+const bot = new GroceryBot({
   browser,
   takeScreenshotOnErrors: true,
 });
@@ -161,12 +166,14 @@ await browser.close();
 When using an external browser:
 
 - `bot.terminate()` will NOT close the browser (you manage its lifecycle)
-- The browser can be shared across multiple `ShufersalBot` instances
+- The browser can be shared across multiple `GroceryBot` instances
 - Useful for optimizing browser resource usage with services like Browserless
 
 ## API Reference
 
-### ShufersalBot
+### GroceryBot
+
+Manages the browser and signs in to Shufersal with `createSession()`.
 
 Constructor options:
 
@@ -213,7 +220,7 @@ Levy over plain HTTP, with no browser. It needs a login token, which
 them. The token lasts 60 days.
 
 ```typescript
-import { RamiLevySession, SellingMethod } from 'shufersal-automation';
+import { RamiLevySession, SellingMethod } from 'israeli-grocery-automation';
 
 const session = new RamiLevySession({ token, customerId });
 await session.restore();
@@ -251,8 +258,8 @@ await session.selectTimeSlot(slots[0]);
   made with an expired token. Log in with `RamiLevyLogin` instead:
 
 ```typescript
+import { RamiLevyLogin, RamiLevySession } from 'israeli-grocery-automation';
 import puppeteer from 'puppeteer-core';
-import { RamiLevyLogin, RamiLevySession } from 'shufersal-automation';
 
 const browser = await puppeteer.launch({ executablePath: CHROME_PATH });
 const pending = await new RamiLevyLogin({ browser }).start(
@@ -345,7 +352,8 @@ src/
 │   ├── CookieJar.ts            # Cookie storage for HTTP sessions
 │   ├── SessionProxy.ts         # Screenshot-on-error session proxy
 │   └── SessionError.ts         # Base session error
-├── ShufersalBot.ts             # Shufersal bot and session classes
+├── GroceryBot.ts               # Browser setup, creates Shufersal sessions
+├── ShufersalSession.ts         # Shufersal session
 ├── types.ts                    # Shufersal API types plus the normalized ones
 ├── ShufersalSessionError.ts    # Shufersal session error
 ├── rami-levy/                  # Rami Levy session over HTTP (experimental)
@@ -372,8 +380,8 @@ Elad Shaham (elad.shaham.net)
 
 ## Repository
 
-<https://github.com/eshaham/shufersal-automation>
+<https://github.com/eshaham/israeli-grocery-automation>
 
 ## Contributing
 
-Issues and pull requests are welcome at <https://github.com/eshaham/shufersal-automation/issues>
+Issues and pull requests are welcome at <https://github.com/eshaham/israeli-grocery-automation/issues>

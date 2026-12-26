@@ -1,4 +1,5 @@
-export * from './ShufersalBot';
+export * from './GroceryBot';
+export * from './ShufersalSession';
 export { BASE_URL, WEBAPP_URL } from './shufersalUrls';
 export { barcodeFromShufersalCode } from './barcode';
 export { normalizeBarcode } from './core/barcodes';

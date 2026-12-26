@@ -1,6 +1,7 @@
 import type { CookieData } from 'puppeteer-core';
 
-import { BrowserPage, ShufersalBot, ShufersalSession } from './ShufersalBot';
+import { GroceryBot } from './GroceryBot';
+import { BrowserPage, ShufersalSession } from './ShufersalSession';
 import { WEBAPP_URL } from './shufersalUrls';
 import { AccountOrders, OrderInfo, OrderStatus } from './types';
 
@@ -326,7 +327,7 @@ describe('ShufersalSession browser fallback', () => {
   });
 });
 
-describe('ShufersalBot transport choice', () => {
+describe('GroceryBot transport choice', () => {
   function createBot(transport?: 'http' | 'browser') {
     const { page, context } = createBrowser();
     page.evaluate.mockResolvedValue(true);
@@ -336,9 +337,9 @@ describe('ShufersalBot transport choice', () => {
         newPage: jest.fn().mockResolvedValue(page),
       }),
     };
-    const bot = new ShufersalBot({
+    const bot = new GroceryBot({
       browser: browser as unknown as ConstructorParameters<
-        typeof ShufersalBot
+        typeof GroceryBot
       >[0]['browser'],
       transport,
     });

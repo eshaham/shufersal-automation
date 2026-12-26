@@ -73,10 +73,10 @@ of its body) before changing anything.
 
 ## Choosing the transport
 
-Pass `transport: 'http'` to `ShufersalBot` to send requests from Node:
+Pass `transport: 'http'` to `GroceryBot` to send requests from Node:
 
 ```typescript
-const bot = new ShufersalBot({ browserWSEndpoint, transport: 'http' });
+const bot = new GroceryBot({ browserWSEndpoint, transport: 'http' });
 ```
 
 With `transport: 'browser'` (the default for now) the session skips HTTP
@@ -91,7 +91,7 @@ session first needs a browser, so a caller that connects to a remote Chrome pays
 for that connection only on login, checkout, or fallback.
 
 ```typescript
-const bot = new ShufersalBot({
+const bot = new GroceryBot({
   browser: () => puppeteer.connect({ browserWSEndpoint }),
 });
 ```
