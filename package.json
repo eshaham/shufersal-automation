@@ -42,7 +42,7 @@
     "husky": "^9.1.7",
     "jest": "^30.2.0",
     "lint-staged": "^16.1.6",
-    "markdownlint-cli": "^0.50.0",
+    "markdownlint-cli": "^0.50.1",
     "prettier": "^3.5.1",
     "ts-jest": "^29.4.5",
     "tsx": "^4.21.0",
@@ -51,8 +51,14 @@
   },
   "dependencies": {
     "dayjs": "^1.11.18",
-    "node-html-parser": "^9.0.7",
+    "node-html-parser": "^9.0.23",
     "puppeteer-core": "^25.17.0",
     "tslib": "^2.9.1"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "glob@>=9 <14.0.6": "^14.0.6",
+    "minimatch@>=7 <11.0.8": "^11.0.8",
+    "katex": "^0.18.2"
   }
 }

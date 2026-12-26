@@ -17,9 +17,8 @@
     "esModuleInterop": true,
     "sourceMap": true,
     "types": ["node", "jest"],
-    "baseUrl": "src",
     "paths": {
-      "~/*": ["./*"]
+      "~/*": ["./src/*"]
     }
   },
   "include": ["src/**/*.ts"],
